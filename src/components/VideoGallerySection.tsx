@@ -31,8 +31,8 @@ export default function VideoGallerySection({
         More Of My Work
       </motion.h2>
 
-      {/* Desktop 3×2, Tablet 2-col, Mobile 1-col, exact order preserved */}
-      <div className="mx-auto grid w-full max-w-[1380px] grid-cols-1 gap-[22px] md:grid-cols-2 lg:grid-cols-3">
+      {/* Desktop: 3 top row + 2 centered bottom row; Tablet: 2 cols; Mobile: 1 col */}
+      <div className="mx-auto flex w-full max-w-[1380px] flex-wrap justify-center gap-[22px]">
         {videos.map((video, idx) => {
           const displayTitle = resolvedTitles[video.youtubeId] || video.title || video.fallbackLabel;
 
@@ -47,7 +47,7 @@ export default function VideoGallerySection({
                 delay: idx * 0.12,
                 ease: [0.215, 0.61, 0.355, 1],
               }}
-              className="group flex flex-col"
+              className="group flex w-full flex-col md:w-[calc((100%-22px)/2)] lg:w-[calc((100%-44px)/3)]"
             >
               {/* Gradient border wrapper lights up smoothly on hover */}
               <div className="rounded-[18px] bg-white/10 p-[1.5px] transition-all duration-300 group-hover:bg-gradient-to-br group-hover:from-[#FF00C8] group-hover:via-[#A400FF] group-hover:to-[#FF0099] group-hover:shadow-[0_18px_40px_-14px_rgba(164,0,255,0.55),0_6px_22px_-10px_rgba(255,0,200,0.4)]">
