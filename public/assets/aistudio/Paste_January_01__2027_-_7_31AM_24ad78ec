@@ -1,0 +1,1293 @@
+You are a senior creative frontend developer, professional UI/UX
+designer, digital artist, motion designer and creative director.
+
+Your task is to design and develop a fully functional, production-ready,
+premium personal video editing portfolio website for my brand
+"Saif_Xeditz".
+
+========================================================
+1. PRIMARY DESIGN REFERENCE
+========================================================
+
+Reference Website:
+https://nikil-tech-lab.github.io/portfolio-page/nikil.html
+
+IMPORTANT — Visit and visually inspect this reference website before
+starting development, if browsing is available.
+
+Carefully study its:
+
+- Overall visual appearance
+- Website structure
+- Opening banner
+- Lizard character composition
+- PORTFOLIO background typography
+- Colour combinations
+- Navigation bar
+- Font family and font weights
+- Section spacing
+- Project gallery layouts
+- Image proportions
+- Border radius
+- Gradient buttons
+- Scroll animations
+- Client section
+- Contact form
+- Footer
+- Mobile responsiveness
+
+Create a website that closely matches the reference website's visual
+direction, composition, proportions, colour palette, typography,
+spacing and overall browsing experience.
+
+The original website is a graphic design and thumbnail portfolio.
+
+My website must be a PROFESSIONAL VIDEO EDITING PORTFOLIO.
+
+Preserve the reference design language while replacing all graphic
+design-related content with video editing-related content.
+
+Every major design decision should follow the supplied reference.
+
+Do not independently redesign the website into a completely different
+creative concept.
+
+Use original artwork, original branding and my own portfolio content.
+
+========================================================
+2. BRAND INFORMATION
+========================================================
+
+Brand Name: Saif_Xeditz
+
+Profession:
+Professional Video Editor & Motion Graphics Designer
+
+Business Type:
+Independent freelance video editor
+
+Location:
+India
+
+Specializations:
+
+- Professional Video Editing
+- Motion Graphics
+- Motion Videos
+- Gaming Video Editing
+- Business Video Editing
+- Commercial Advertisement Editing
+- Instagram Reels Editing
+- YouTube Shorts Editing
+- YouTube Long-Form Editing
+- Cinematic Editing
+- Creative Visual Effects
+- Colour Grading
+- Sound Design
+
+WhatsApp Number:
++91 9136146818
+
+WhatsApp Direct Link:
+https://wa.me/919136146818
+
+Email:
+shaikhrehan913754@gmail.com
+
+Website Title:
+Saif_Xeditz | Professional Video Editor & Motion Designer
+
+All website content must be written in professional English.
+
+Present Saif_Xeditz as an individual professional editor.
+
+Use first-person language throughout the website.
+
+========================================================
+3. DESIGN SYSTEM — STRICTLY FOLLOW
+========================================================
+
+Use the following design system throughout the website.
+
+Main Website Background:
+#0A0A23
+
+Navbar Background:
+#0A0A23
+
+Primary Text:
+#FFFFFF
+
+Secondary Text:
+#D1D1DC
+
+Primary Neon Pink:
+#FF00C8
+
+Electric Purple:
+#A400FF
+
+Hot Pink:
+#FF0099
+
+Heading Gradient:
+linear-gradient(90deg, #FF00C8, #A400FF)
+
+Button Gradient:
+linear-gradient(90deg, #A400FF, #FF0099)
+
+Use Poppins from Google Fonts as the primary website font.
+
+Font Weights:
+400, 500, 600, 700, 800 and 900.
+
+Typography:
+
+Brand Logo:
+20px, 700 or 800 weight
+
+Navigation Links:
+16px, 400 weight
+
+Main Introduction Heading:
+36px, 800 weight, 1.3 line height
+
+Section Headings:
+32px, 700 weight
+
+Category Headings:
+24px, 700 weight
+
+Body Text:
+16px, 400 weight, approximately 1.6 line height
+
+Buttons:
+16px, 600 or 700 weight
+
+Layout:
+
+- Full-width website
+- Approximately 30px horizontal desktop padding
+- Approximately 16px mobile padding
+- Consistent vertical spacing
+- 16px rounded project cards
+- Approximately 20px gallery gaps
+- Fully rounded gradient CTA buttons
+- Smooth scrolling
+- Clean dark background
+- Strong visual hierarchy
+- Minimal decorative UI elements
+
+Keep the website visually clean and focused on portfolio artwork.
+
+Avoid excessive glassmorphism, unnecessary glowing borders, floating
+dashboard widgets, complicated layouts and random neon decorations.
+
+========================================================
+4. NAVIGATION BAR
+========================================================
+
+Create a minimal sticky navigation bar closely matching the reference.
+
+Navbar specifications:
+
+- Full width
+- Approximately 70px desktop height
+- Dark navy background #0A0A23
+- Sticky at the top while scrolling
+- High z-index
+- 30px horizontal padding
+- No unnecessary borders or large shadows
+
+Left side:
+
+Display the brand name:
+
+Saif_Xeditz
+
+Use bold Poppins typography with a bright pink-to-purple gradient.
+
+Right side:
+
+Home
+Projects
+Contact
+
+Use white text with approximately 24px spacing between links.
+
+Add subtle pink hover transitions.
+
+Navigation behaviour:
+
+Home should scroll to the opening banner.
+
+Projects should scroll to the video portfolio gallery.
+
+Contact should scroll to the WhatsApp contact section.
+
+Use smooth anchor scrolling with the correct sticky navbar offset.
+
+On mobile, keep navigation compact and readable without accidental
+text wrapping. Use a minimal mobile menu if necessary.
+
+Do not add unnecessary navigation links.
+
+========================================================
+5. OPENING HERO BANNER — HIGHEST PRIORITY
+========================================================
+
+THIS IS THE MOST IMPORTANT PART OF THE ENTIRE WEBSITE.
+
+The first visual visitors see immediately below the navigation bar
+must be a stunning, full-width cinematic digital artwork featuring
+a colourful lizard character with massive PORTFOLIO typography
+positioned BEHIND the character.
+
+Closely study the opening banner of the reference website.
+
+The lizard and giant PORTFOLIO text are mandatory.
+
+Do not skip this requirement.
+
+Do not replace the lizard with a human, laptop, camera, astronaut,
+robot, abstract object, generic video editor illustration or logo.
+
+The opening banner must feel like a professionally designed
+high-end Photoshop portfolio cover.
+
+--------------------------------------------------------
+HERO BANNER DIMENSIONS
+--------------------------------------------------------
+
+- Full browser width
+- Desktop aspect ratio approximately 16:9
+- Recommended artwork resolution: 3840 x 2160
+- Edge-to-edge artwork
+- No outer padding
+- No rounded corners
+- No white margins
+- No empty gaps
+- Directly below the navbar
+
+The banner must remain part of the normal webpage.
+
+It must not disappear after a loading animation.
+
+--------------------------------------------------------
+LIZARD CHARACTER ART DIRECTION
+--------------------------------------------------------
+
+Create an original, ultra-detailed, photorealistic, colourful
+gecko-inspired lizard character.
+
+Character appearance:
+
+- Bright turquoise and cyan skin
+- Detailed realistic reptile scales
+- Large expressive glossy red eyes
+- Colourful reflections
+- Stylish cyan, purple and pink baseball cap
+- Confident and creative personality
+- Slight three-quarter head angle
+- Professional digital artist aesthetic
+- Realistic skin texture
+- Cinematic lighting
+- Strong magenta rim lighting
+- Electric blue highlights
+- High-quality shadows
+- Detailed facial features
+- Premium 3D-rendered appearance
+
+Position the lizard prominently in the exact horizontal centre
+of the banner.
+
+The character must be the dominant visual subject.
+
+The lizard's head should appear above the background typography.
+
+Its body should naturally overlap the middle letters of PORTFOLIO.
+
+Maintain a strong and visually appealing foreground silhouette.
+
+Add subtle video editing-related creative accessories where
+appropriate, such as:
+
+- Professional editing headphones
+- A small cinematic clapperboard
+- A floating film strip
+- Subtle editing timeline elements
+
+Keep the original colourful lizard concept clearly recognizable.
+
+Do not overload the artwork with accessories.
+
+--------------------------------------------------------
+GIANT PORTFOLIO BACKGROUND TEXT
+--------------------------------------------------------
+
+Display this exact word:
+
+PORTFOLIO
+
+Typography requirements:
+
+- All uppercase
+- Extremely bold
+- Tall condensed display typography
+- Use Anton, Bebas Neue or a visually similar condensed font
+- Massive scale
+- Approximately 75% to 90% of the banner width
+- Horizontally centred
+- Positioned around the middle of the banner
+- White-to-light-pink-to-magenta colour treatment
+- Subtle dimensional depth
+- Soft dark extrusion shadows
+- Slight depth-of-field treatment near the outer edges
+- High readability
+- Strong visual impact
+
+CRITICAL LAYERING RULE:
+
+The PORTFOLIO text must be BEHIND the lizard.
+
+The lizard must overlap the central letters naturally.
+
+The typography must never cover the lizard's face.
+
+The word must remain recognizable and correctly spelled.
+
+Build the artwork using separate layers if needed:
+
+Layer 1 — Cinematic neon background
+Layer 2 — Background lighting and atmosphere
+Layer 3 — Giant PORTFOLIO typography
+Layer 4 — Foreground lizard character
+Layer 5 — Video editing accessories and lighting effects
+
+Use real HTML or SVG typography if AI image generation cannot
+produce accurate spelling.
+
+--------------------------------------------------------
+BACKGROUND ART DIRECTION
+--------------------------------------------------------
+
+Create a cinematic fantasy environment featuring:
+
+- Deep navy blue shadows
+- Electric blue atmospheric lighting
+- Purple and magenta foliage
+- Neon jungle-inspired environment
+- Soft cinematic bokeh
+- Blurred background leaves
+- Rich cyan lighting
+- Pink illuminated edges
+- Subtle atmospheric particles
+- Strong depth of field
+- Cinematic colour grading
+- Rich contrast
+- Dark edges framing the subject
+
+The background should feel artistic, colourful and immersive.
+
+The centre should naturally draw attention toward the lizard.
+
+Maintain a similar visual balance to the supplied reference banner.
+
+--------------------------------------------------------
+VIDEO EDITING THEME
+--------------------------------------------------------
+
+Subtly adapt the creative elements of the reference artwork to
+represent video editing.
+
+Possible elements:
+
+- Adobe Premiere Pro-inspired purple colour accents
+- After Effects-inspired blue lighting
+- Small floating keyframe diamonds
+- Cinematic film strips
+- A video editing playhead
+- A professional clapperboard
+- Editing timeline details
+
+These elements must remain secondary to the lizard and typography.
+
+--------------------------------------------------------
+HERO ENTRANCE ANIMATION
+--------------------------------------------------------
+
+Add a smooth and premium entrance animation when the site opens.
+
+Suggested animation sequence:
+
+0.0–0.4 seconds:
+The dark navy background and navigation appear.
+
+0.2–1.0 seconds:
+The cinematic background smoothly fades into view.
+
+0.4–1.2 seconds:
+The giant PORTFOLIO typography reveals with subtle scale and opacity.
+
+0.6–1.5 seconds:
+The lizard smoothly appears from slightly below its final position.
+
+1.0–1.8 seconds:
+The lighting and foreground details settle into their final state.
+
+After the entrance animation, keep the entire banner visible.
+
+Add very subtle mouse-based parallax on desktop if separate artwork
+layers are available.
+
+Keep the movement restrained and visually smooth.
+
+Do not distort the lizard image.
+
+Do not use exaggerated bouncing or constant rotation.
+
+Do not add a long loading screen.
+
+Respect prefers-reduced-motion.
+
+--------------------------------------------------------
+IMPORTANT HERO RESTRICTIONS
+--------------------------------------------------------
+
+Do not place the following over the opening banner:
+
+- Introduction paragraph
+- Hire Me button
+- Contact form
+- Large navigation menu
+- Profile photograph
+- Unnecessary slogans
+- Pricing information
+
+The opening banner should primarily communicate through the
+lizard character, cinematic artwork and PORTFOLIO typography.
+
+The introduction must appear BELOW the banner, just like the
+reference website.
+
+========================================================
+6. INTRODUCTION SECTION
+========================================================
+
+Immediately after the opening banner, create a left-aligned
+introduction section.
+
+Use the same dark navy background as the reference.
+
+Main heading:
+
+Visionary Video Editor
+
+Apply a bright pink-to-purple gradient to the word "Visionary".
+
+Keep "Video Editor" in solid white.
+
+Use Poppins ExtraBold, approximately 36px on desktop.
+
+Introduction paragraph:
+
+"Hi, I'm Saif_Xeditz, an independent video editor and motion
+graphics designer from India. I turn raw footage into engaging
+stories through precise cuts, creative motion graphics, cinematic
+colour grading and immersive sound design. From gaming montages
+to business commercials, I create videos built around your
+audience and your message."
+
+Keep the paragraph left-aligned.
+
+Maximum paragraph width approximately 450–550px.
+
+Use light grey text and comfortable line spacing.
+
+Below the description, add a wide horizontal gradient button.
+
+Button text:
+
+View Projects
+
+Button specifications:
+
+- Almost full available content width
+- Approximately 48px height
+- Fully rounded pill shape
+- Purple-to-hot-pink gradient
+- White bold text
+- Left-aligned button label with 24px internal padding
+- Smooth hover animation
+
+Clicking the button must smoothly scroll to the projects section.
+
+Do not invent experience numbers, completed project counts or
+client statistics.
+
+========================================================
+7. VIDEO PORTFOLIO PROJECTS SECTION
+========================================================
+
+Create a portfolio gallery that follows the same section structure
+and visual rhythm as the reference website.
+
+Main section heading:
+
+Edits That Speak
+
+Use centre-aligned pink-to-purple gradient typography.
+
+Font size: 32px.
+Font weight: 700.
+
+Instead of static graphic design thumbnails, display fully
+functional playable video projects.
+
+Maintain separate vertically stacked categories with centred
+white category headings.
+
+Do not combine all projects into one generic gallery.
+
+--------------------------------------------------------
+CATEGORY 1 — MOTION GRAPHICS
+--------------------------------------------------------
+
+Heading:
+
+Motion Graphics
+
+Create 9 landscape video project cards.
+
+Desktop layout:
+3 columns x 3 rows.
+
+Aspect ratio:
+16:9
+
+Example project types:
+
+01. Mobile App Motion Graphics
+02. Product Launch Animation
+03. SaaS Explainer Video
+04. Kinetic Typography
+05. Technology Motion Design
+06. Brand Promotional Animation
+07. 3D Product Motion
+08. Social Media Advertisement
+09. Creative Motion Showreel
+
+Each card must have its own unique poster and video source.
+
+--------------------------------------------------------
+CATEGORY 2 — BUSINESS & COMMERCIAL VIDEOS
+--------------------------------------------------------
+
+Heading:
+
+Business & Commercial Videos
+
+Create 3 premium landscape video cards.
+
+Desktop layout:
+3 columns.
+
+Aspect ratio:
+16:9
+
+Example projects:
+
+01. Corporate Brand Film
+02. Product Commercial
+03. Business Promotional Video
+
+Use professional cinematic product imagery and elegant editing
+compositions.
+
+--------------------------------------------------------
+CATEGORY 3 — REELS & SHORTS
+--------------------------------------------------------
+
+Heading:
+
+Reels & Shorts
+
+Create 4 vertical video cards in one desktop row.
+
+Aspect ratio:
+9:16
+
+Desktop layout:
+4 columns.
+
+Tablet layout:
+2 columns.
+
+Mobile layout:
+2 columns where space permits.
+
+Example projects:
+
+01. High-Retention Talking Head Reel
+02. Cinematic Lifestyle Reel
+03. Motion Graphics Reel
+04. Short-Form Business Advertisement
+
+Preserve the vertical video format.
+
+Do not crop portrait videos into landscape cards.
+
+--------------------------------------------------------
+CATEGORY 4 — GAMING VIDEO EDITING
+--------------------------------------------------------
+
+Heading:
+
+Gaming Video Editing
+
+Create 3 landscape video cards.
+
+Desktop layout:
+3 columns.
+
+Aspect ratio:
+16:9
+
+Example projects:
+
+01. High-Energy Gaming Montage
+02. Cinematic Gameplay Highlights
+03. Competitive Esports Edit
+
+Use visually powerful gaming compositions with clean layouts.
+
+========================================================
+8. VIDEO CARD DESIGN AND FUNCTIONALITY
+========================================================
+
+Each portfolio project must function as a real video player.
+
+Default card appearance:
+
+- High-quality custom poster image
+- 16px rounded corners
+- Overflow hidden
+- No unnecessary outer border
+- No large text blocks beneath every card
+- Small, elegant, semi-transparent central play button
+- Subtle dark overlay where required
+- Correct video aspect ratio
+
+Desktop hover interaction:
+
+- Slight scale increase up to 1.03
+- Smooth 300ms transition
+- Subtle purple shadow
+- Poster transitions into a muted video preview
+- Preview plays only while hovered
+- Preview pauses when the cursor leaves
+- Restore the poster when the preview stops
+
+Mobile interaction:
+
+- Tap to open the video player
+- No hover dependency
+- Smooth touch interactions
+
+On clicking any project:
+
+Open a premium fullscreen video lightbox.
+
+The video lightbox must include:
+
+- Dark semi-transparent backdrop
+- High-quality video player
+- Play and pause controls
+- Volume controls
+- Seek bar
+- Fullscreen control
+- Close button
+- Project title
+- Previous and next project navigation
+- Escape key support
+- Proper mobile controls
+
+When the lightbox closes, immediately stop video playback and
+restore the previous scroll position.
+
+Allow only one video to play at a time.
+
+Support the following video sources:
+
+- Local MP4 files
+- WebM files
+- YouTube embed links
+- Vimeo embed links
+
+Do not autoplay videos with sound.
+
+Do not open normal video projects in unnecessary external tabs.
+
+========================================================
+9. CLIENTS SECTION
+========================================================
+
+Create a section visually consistent with the reference website.
+
+Section heading:
+
+Clients
+
+Subtitle:
+
+"Working with creators, businesses and brands to turn their ideas
+into engaging video experiences."
+
+Create space for six client profiles.
+
+Each client profile should support:
+
+- Circular profile image or brand logo
+- Client name
+- Client profession or business category
+- Subtle hover effect
+- Clean typography
+- Consistent alignment
+
+Use a responsive grid.
+
+Keep the client section visually simple.
+
+Do not use fake celebrity clients, fake testimonials or false
+brand collaborations.
+
+Create editable client data placeholders for development.
+
+Hide unfilled client entries in production.
+
+========================================================
+10. FEATURED SHOWREEL SECTION
+========================================================
+
+After the client section, create a large cinematic showcase banner
+in the same position as the reference website's showcase image.
+
+Adapt it into a playable video editing showreel.
+
+Heading:
+
+My Editing Showreel
+
+Create a large 16:9 video poster featuring:
+
+- Cinematic video frames
+- Motion graphics elements
+- Editing timeline details
+- Purple and blue lighting
+- Saif_Xeditz branding
+- Clean professional composition
+- Large central play button
+
+Clicking the play button should open the showreel in the same
+fullscreen video player.
+
+Keep this section visually impactful and uncluttered.
+
+========================================================
+11. CONTACT SECTION
+========================================================
+
+Create a centred contact section closely following the reference.
+
+Heading:
+
+Contact
+
+Use pink-to-purple gradient typography.
+
+Description:
+
+"Have a video in mind? Tell me about your project, your creative
+vision and your deadline. Let's create something worth watching."
+
+Create a clean WhatsApp contact form.
+
+Form fields:
+
+1. Your Name
+2. Your Message
+
+Name input placeholder:
+
+Enter your name
+
+Message textarea placeholder:
+
+Tell me about your video project, requirements and deadline...
+
+Form styling:
+
+- Approximately 60% width on desktop
+- Maximum width approximately 750px
+- 100% available width on mobile
+- Dark input backgrounds
+- Soft rounded corners
+- White input text
+- Subtle focus borders
+- Comfortable padding
+- Approximately 45px name input height
+- Approximately 130px message textarea height
+
+Submit button:
+
+Send Message On WhatsApp
+
+Button design:
+
+- Full form width
+- Purple-to-pink gradient
+- White bold typography
+- Rounded corners
+- Smooth hover transition
+
+WHATSAPP FUNCTIONALITY:
+
+When the visitor clicks the button, validate both fields.
+
+Generate the following WhatsApp message:
+
+Hello Saif_Xeditz!
+
+My name is [Visitor Name].
+
+I am interested in your video editing services.
+
+Project Details:
+[Visitor Message]
+
+Please let me know your availability and pricing.
+
+Open the following WhatsApp number with the encoded message:
+
+https://wa.me/919136146818
+
+Use encodeURIComponent() for the complete generated message.
+
+The visitor must be able to review and send the message inside
+WhatsApp.
+
+Do not require a backend for this functionality.
+
+========================================================
+12. SOCIAL MEDIA AND FOOTER
+========================================================
+
+Below the contact form, display:
+
+Connect With Me
+
+Include clean social icons for:
+
+- Instagram
+- YouTube
+- WhatsApp
+- Email
+- LinkedIn
+
+Use simple white icons with pink or purple hover effects.
+
+Connect WhatsApp to:
+https://wa.me/919136146818
+
+Connect Email to:
+mailto:shaikhrehan913754@gmail.com
+
+Keep other social URLs configurable.
+
+Do not create fake social media profiles or broken links.
+
+Hide social icons until their actual profile URLs are provided.
+
+Footer text:
+
+© [Current Year] Saif_Xeditz. All rights reserved.
+
+Automatically generate the current year using JavaScript.
+
+Use a minimal, centred footer with the same dark navy background.
+
+========================================================
+13. SCROLL ANIMATIONS AND MICRO-INTERACTIONS
+========================================================
+
+Implement smooth, professional animations throughout the website.
+
+Use GSAP, ScrollTrigger, Framer Motion or lightweight CSS and
+Intersection Observer where appropriate.
+
+Required interactions:
+
+- Smooth opening banner reveal
+- Subtle fade-up introduction animation
+- Heading reveal animations
+- Staggered project card entrances
+- Smooth video previews
+- Gradient button hover effects
+- Client card fade-in animations
+- Contact form focus effects
+- Smooth lightbox transitions
+- Smooth anchor navigation
+
+Recommended animation values:
+
+Animation duration:
+0.5 to 0.8 seconds
+
+Card stagger:
+0.08 to 0.12 seconds
+
+Initial vertical offset:
+20 to 40px
+
+Easing:
+power3.out or equivalent
+
+Keep animations smooth, subtle and professional.
+
+Avoid excessive motion, aggressive zooming, spinning elements,
+scroll hijacking or unnecessary animations.
+
+Visitors should always be able to scroll normally.
+
+All website content must remain visible if animation scripts fail.
+
+========================================================
+14. MOBILE RESPONSIVE DESIGN
+========================================================
+
+The website must work perfectly across:
+
+- Desktop computers
+- Laptops
+- Tablets
+- Android phones
+- iPhones
+- Small mobile screens
+
+The opening lizard banner is especially important on mobile.
+
+Mobile requirements:
+
+- Keep the lizard visible in the centre
+- Keep the PORTFOLIO typography recognizable
+- Preserve the full artwork composition
+- Do not crop the lizard's face
+- Do not cut off important typography
+- Avoid horizontal scrolling
+- Avoid excessive blank spaces
+- Maintain readable navigation
+- Use responsive typography
+- Maintain comfortable touch targets
+
+Use a separate mobile-optimized banner composition if required.
+
+Responsive gallery behaviour:
+
+Desktop:
+3 landscape columns and 4 portrait columns
+
+Tablet:
+2 landscape columns and 2 portrait columns
+
+Mobile:
+1 landscape column and 2 portrait columns where appropriate
+
+Video players must preserve their original aspect ratio on
+all screen sizes.
+
+========================================================
+15. EASY PORTFOLIO MANAGEMENT
+========================================================
+
+I must be able to easily replace my project videos, project
+posters, client details and social media links later.
+
+Create a separate editable data file such as:
+
+portfolioData.js
+
+Each project should follow a structure similar to:
+
+{
+  id: 1,
+  title: "Product Launch Animation",
+  category: "motion-graphics",
+  poster: "/assets/posters/project-01.webp",
+  video: "/assets/videos/project-01.mp4",
+  preview: "/assets/previews/project-01.webm",
+  aspectRatio: "16:9",
+  type: "local"
+}
+
+Create an organized asset structure:
+
+/assets
+    /hero
+    /videos
+    /previews
+    /posters
+    /clients
+    /showreel
+    /icons
+
+Make all website content manageable without rebuilding the
+entire layout.
+
+Provide a simple README explaining how to:
+
+- Replace the lizard banner
+- Replace project videos
+- Replace poster images
+- Add new portfolio projects
+- Remove existing projects
+- Update client information
+- Change social media links
+- Update contact details
+- Deploy the website
+
+========================================================
+16. PERFORMANCE AND TECHNICAL REQUIREMENTS
+========================================================
+
+Build the website using:
+
+- React with Vite
+- Modern CSS or Tailwind CSS
+- JavaScript or TypeScript
+- GSAP or Framer Motion if necessary
+- Lucide or Font Awesome icons
+
+Alternatively, use clean HTML, CSS and JavaScript if that
+better suits the platform.
+
+Technical requirements:
+
+- Fully functional frontend
+- Clean and reusable components
+- SEO-friendly semantic HTML
+- Responsive images
+- Optimized WebP or AVIF artwork
+- Preload the opening banner
+- Lazy-load below-the-fold media
+- Avoid downloading all full-resolution videos on page load
+- Use lightweight compressed video previews
+- Pause off-screen video playback
+- Accessible keyboard navigation
+- Clear focus states
+- Proper alt text
+- Responsive typography using clamp()
+- Correct image and video aspect ratios
+- No layout shifts
+- No broken links
+- No console errors
+- No unnecessary dependencies
+- No horizontal overflow
+
+Optimize the website for deployment on:
+
+- GitHub Pages
+- Vercel
+- Netlify
+
+The website should not require a paid backend.
+
+========================================================
+17. SEO AND WEBSITE METADATA
+========================================================
+
+Page Title:
+
+Saif_Xeditz | Professional Video Editor & Motion Designer
+
+Meta Description:
+
+Explore Saif_Xeditz's professional video editing portfolio,
+featuring motion graphics, gaming montages, business commercials,
+cinematic videos and high-retention reels.
+
+SEO Keywords:
+
+Professional Video Editor,
+Freelance Video Editor India,
+Motion Graphics Designer,
+Gaming Video Editor,
+Business Video Editor,
+Instagram Reels Editor,
+YouTube Video Editor,
+Saif_Xeditz
+
+Add:
+
+- Custom favicon
+- Open Graph metadata
+- Social sharing preview
+- Proper heading hierarchy
+- Mobile viewport configuration
+
+Create a simple SX monogram favicon using the website's pink
+and purple gradient.
+
+========================================================
+18. STRICT NEGATIVE INSTRUCTIONS
+========================================================
+
+Do not create:
+
+- A generic AI-generated portfolio template
+- A white background website
+- A completely black and red gaming website
+- A corporate business landing page
+- A generic developer portfolio
+- A cryptocurrency-style interface
+- A SaaS dashboard
+- An unnecessary pricing section
+- An unnecessary blog section
+- An excessive services grid
+- A giant human profile photograph
+- A generic laptop hero section
+- Excessive glassmorphism
+- Random floating geometric shapes
+- Unnecessary animated backgrounds
+- Fake client logos
+- Fake project statistics
+- Fake testimonials
+- Non-functional video cards
+- Broken video links
+- Unnecessary popups
+- A long loading screen
+
+Do not replace the opening lizard artwork.
+
+Do not remove the large PORTFOLIO typography.
+
+Do not position PORTFOLIO text in front of the lizard.
+
+Do not change the primary pink, purple and dark navy colour palette.
+
+Do not add extra sections that disturb the reference website's
+original visual flow.
+
+========================================================
+19. ASSET GENERATION REQUIREMENTS
+========================================================
+
+If image generation is available, generate the original lizard
+hero artwork before completing the website.
+
+Generate the atmospheric background and foreground lizard as
+separate assets when possible.
+
+Render PORTFOLIO as accurate HTML or SVG typography behind
+the character.
+
+If image generation is unavailable, prepare clearly named asset
+slots and a functional layered composition.
+
+Do not silently substitute an unrelated stock image.
+
+Do not hotlink assets from the reference website.
+
+For missing portfolio videos, use clearly marked demo content
+or original sample motion graphics.
+
+Never present demo work as my completed client projects.
+
+========================================================
+20. FINAL WEBSITE STRUCTURE
+========================================================
+
+The completed website must follow this exact order:
+
+01. Sticky Navigation Bar
+
+02. Full-Width Cinematic Lizard Banner
+    With Giant PORTFOLIO Text Behind The Character
+
+03. Visionary Video Editor Introduction
+
+04. View Projects Gradient Button
+
+05. Edits That Speak Heading
+
+06. Motion Graphics Video Gallery
+
+07. Business & Commercial Video Gallery
+
+08. Reels & Shorts Vertical Video Gallery
+
+09. Gaming Video Editing Gallery
+
+10. Clients Section
+
+11. Featured Editing Showreel
+
+12. WhatsApp Contact Form
+
+13. Social Media Icons
+
+14. Copyright Footer
+
+========================================================
+21. FINAL QUALITY CONTROL
+========================================================
+
+Before completing the project, visually compare the finished
+website with the supplied reference website.
+
+Verify:
+
+- Is the opening lizard banner present?
+- Is the lizard wearing a colourful baseball cap?
+- Is the giant PORTFOLIO word behind the lizard?
+- Is the artwork colourful and professionally composed?
+- Is the navbar visually consistent with the reference?
+- Is the background exactly #0A0A23?
+- Is Poppins used throughout the website interface?
+- Are pink and purple gradients correctly applied?
+- Is the introduction below the opening banner?
+- Are all gallery layouts properly aligned?
+- Do video previews work?
+- Does clicking a project open the video player?
+- Does the WhatsApp contact form work?
+- Is the mobile layout responsive?
+- Are there any broken images, links or video sources?
+
+Test the website at widths of:
+
+375px
+390px
+768px
+1024px
+1440px
+1920px
+
+Fix all visual and functional issues before delivering.
+
+FINAL GOAL:
+
+Create a visually striking, professional, colourful and memorable
+video editing portfolio for Saif_Xeditz that captures the visual
+identity and browsing experience of the reference website.
+
+The opening lizard artwork with massive PORTFOLIO typography
+must be the signature visual identity of the website.
+
+The final result should look like a professionally art-directed
+creative portfolio built for a high-level freelance video editor.
+
+Start building the complete working website immediately.
+
+Do not provide only a design explanation or wireframe.
+
+Deliver the complete implementation, working functionality,
+organized source code and editable portfolio structure.

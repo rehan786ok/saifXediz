@@ -1,163 +1,45 @@
-import { ArrowUp, SlidersHorizontal } from 'lucide-react';
-import type { SiteConfig } from '../config/portfolioConfig';
-import { buildMailtoUrl, buildWhatsAppUrl } from '../utils/media';
+import { Instagram, Mail, MessageCircle } from 'lucide-react';
+import { siteConfig } from '../data/portfolioData';
 
-interface FooterProps {
-  config: SiteConfig;
-  onNavigate: (sectionId: string) => void;
-  onOpenPrivacy: () => void;
-  onOpenOwnerStudio: () => void;
-}
-
-export function Footer({
-  config,
-  onNavigate,
-  onOpenPrivacy,
-  onOpenOwnerStudio,
-}: FooterProps) {
-  const currentYear = new Date().getFullYear();
-
-  const socialEntries = [
-    { label: 'Instagram', url: config.socials.instagram.trim() },
-    { label: 'YouTube', url: config.socials.youtube.trim() },
-    { label: 'Behance', url: config.socials.behance.trim() },
-  ].filter((entry) => entry.url.length > 0);
+export default function Footer() {
+  const year = new Date().getFullYear();
 
   return (
-    <footer className="bg-[#FFFFFF] pt-20 pb-10">
-      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
-        <div className="grid gap-12 border-b border-[#E6E0F5] pb-16 md:grid-cols-12">
-          <div className="md:col-span-5">
-            <p className="font-mono-tech text-xs font-medium tracking-[0.18em] text-[#7C3AED]">
-              {config.tagline}
-            </p>
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#524B68]">
-              Independent video editor and motion graphics designer crafting high-impact
-              content for creators, brands, and modern businesses worldwide.
-            </p>
-
-            <div className="mt-6 space-y-2 text-sm">
-              <a
-                href={buildWhatsAppUrl(config.whatsappDigits)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="block font-semibold text-[#110E1B] transition-colors hover:text-[#7C3AED]"
-              >
-                WhatsApp: {config.whatsappNumberDisplay}
-              </a>
-              <a
-                href={buildMailtoUrl(config.email)}
-                className="block break-all font-mono-tech text-xs text-[#524B68] transition-colors hover:text-[#7C3AED]"
-              >
-                {config.email}
-              </a>
-            </div>
-          </div>
-
-          <div className="md:col-span-2">
-            <h3 className="font-mono-tech text-[11px] tracking-[0.16em] text-[#524B68]">
-              NAVIGATION
-            </h3>
-            <ul className="mt-4 space-y-2.5 text-sm">
-              {['home', 'about', 'services', 'portfolio', 'process', 'contact'].map((id) => (
-                <li key={id}>
-                  <a
-                    href={`#${id}`}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      onNavigate(id);
-                    }}
-                    className="capitalize text-[#110E1B]/80 transition-colors hover:text-[#7C3AED]"
-                  >
-                    {id}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="md:col-span-3">
-            <h3 className="font-mono-tech text-[11px] tracking-[0.16em] text-[#524B68]">
-              SERVICES
-            </h3>
-            <ul className="mt-4 space-y-2.5 text-sm">
-              {config.services.map((service) => (
-                <li key={service.id}>
-                  <a
-                    href={buildWhatsAppUrl(config.whatsappDigits, service.whatsappMessage)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-[#110E1B]/80 transition-colors hover:text-[#7C3AED]"
-                  >
-                    {service.title}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="flex flex-col justify-between md:col-span-2 md:items-end">
-            <button
-              type="button"
-              onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-              className="inline-flex w-fit items-center gap-2 rounded-lg border border-[#E6E0F5] bg-[#FAF8FF] px-4 py-2.5 text-xs font-medium text-[#110E1B] transition-colors hover:border-[#7C3AED] hover:text-[#7C3AED]"
-            >
-              <span>Back to Top</span>
-              <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
-            </button>
-
-            {socialEntries.length > 0 && (
-              <div className="mt-8 md:mt-0 md:text-right">
-                <h3 className="font-mono-tech text-[11px] tracking-[0.16em] text-[#524B68]">
-                  SOCIAL
-                </h3>
-                <ul className="mt-3 space-y-2 text-sm">
-                  {socialEntries.map((s) => (
-                    <li key={s.label}>
-                      <a
-                        href={s.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-[#110E1B]/85 transition-colors hover:text-[#7C3AED]"
-                      >
-                        {s.label}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-          </div>
-        </div>
-
-        <div className="overflow-hidden border-b border-[#E6E0F5] py-10 md:py-14">
-          <p className="font-display text-[clamp(3rem,13vw,11.5rem)] font-extrabold leading-[0.88] tracking-[-0.04em] text-[#110E1B] select-none">
-            Saif_<span className="bg-gradient-to-r from-[#5B21B6] via-[#7C3AED] to-[#A855F7] bg-clip-text text-transparent">X</span>editz
-          </p>
-        </div>
-
-        <div className="flex flex-col gap-4 pt-6 text-xs text-[#524B68] sm:flex-row sm:items-center sm:justify-between">
-          <p>© {currentYear} Saif_Xeditz. All Rights Reserved.</p>
-
-          <div className="flex flex-wrap items-center gap-5">
-            <button
-              type="button"
-              onClick={onOpenPrivacy}
-              className="transition-colors hover:text-[#7C3AED]"
-            >
-              Privacy Policy
-            </button>
-            <button
-              type="button"
-              onClick={onOpenOwnerStudio}
-              className="inline-flex items-center gap-1.5 transition-colors hover:text-[#7C3AED]"
-            >
-              <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Studio Settings</span>
-            </button>
-          </div>
-        </div>
+    <footer className="w-full bg-[#0A0A23] px-4 py-8 text-center md:px-[30px]">
+      <div className="mb-4 flex items-center justify-center gap-4">
+        <a
+          href={siteConfig.instagramUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Instagram"
+          title="Instagram (@saif_xeditz)"
+          className="flex h-9 w-9 items-center justify-center rounded-full bg-white/5 text-[#D1D1DC] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#FF00C8]/20 hover:text-[#FF00C8]"
+        >
+          <Instagram size={17} />
+        </a>
+        <a
+          href={siteConfig.whatsappBaseUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="WhatsApp"
+          title={`WhatsApp (${siteConfig.whatsappDisplay})`}
+          className="flex h-9 w-9 items-center justify-center rounded-full bg-white/5 text-[#D1D1DC] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#FF00C8]/20 hover:text-[#FF00C8]"
+        >
+          <MessageCircle size={17} />
+        </a>
+        <a
+          href={siteConfig.emailUrl}
+          aria-label="Email"
+          title={siteConfig.email}
+          className="flex h-9 w-9 items-center justify-center rounded-full bg-white/5 text-[#D1D1DC] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#FF00C8]/20 hover:text-[#FF00C8]"
+        >
+          <Mail size={17} />
+        </a>
       </div>
+
+      <p className="text-[14px] font-normal text-[#D1D1DC]">
+        &copy; {year} {siteConfig.brandName}. All Rights Reserved.
+      </p>
     </footer>
   );
 }

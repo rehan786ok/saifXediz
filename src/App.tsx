@@ -1,230 +1,102 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { MotionConfig } from 'framer-motion';
+import Navbar from './components/Navbar';
+import HeroBanner from './components/HeroBanner';
+import IntroSection from './components/IntroSection';
+import FeaturedEditSection from './components/FeaturedEditSection';
+import VideoGallerySection from './components/VideoGallerySection';
+import ClientsSection from './components/ClientsSection';
+import AboutMeSection from './components/AboutMeSection';
+import ContactSection from './components/ContactSection';
+import Footer from './components/Footer';
+import VideoLightbox from './components/VideoLightbox';
 import {
-  DEFAULT_SITE_CONFIG,
-  type PortfolioProject,
-  type SiteConfig,
-} from './config/portfolioConfig';
-import { clearSavedConfig, loadSavedConfig, saveConfig } from './utils/media';
-import { LoadingSequence } from './components/LoadingSequence';
-import { CustomCursor } from './components/CustomCursor';
-import { ScrollProgressRail } from './components/MotionEffects';
-import { Navbar } from './components/Navbar';
-import { HeroSection } from './components/HeroSection';
-import { SkillsMarquee } from './components/SkillsMarquee';
-import { AboutSection } from './components/AboutSection';
-import { ServicesSection } from './components/ServicesSection';
-import { PortfolioSection } from './components/PortfolioSection';
-import { BeforeAfterSection } from './components/BeforeAfterSection';
-import { ProcessSection } from './components/ProcessSection';
-import { WhyChooseSection } from './components/WhyChooseSection';
-import { TestimonialsSection } from './components/TestimonialsSection';
-import { PricingSection } from './components/PricingSection';
-import { FaqSection } from './components/FaqSection';
-import { ContactSection } from './components/ContactSection';
-import { FloatingWhatsApp } from './components/FloatingWhatsApp';
-import { Footer } from './components/Footer';
-import { VideoModalPlayer } from './components/VideoModalPlayer';
-import { OwnerStudioDrawer } from './components/OwnerStudioDrawer';
-import { NotFoundView, PrivacyModal } from './components/PrivacyAndNotFound';
-
-const KNOWN_SECTIONS = [
-  'home',
-  'about',
-  'services',
-  'portfolio',
-  'comparison',
-  'process',
-  'why-choose-me',
-  'testimonials',
-  'pricing',
-  'faq',
-  'contact',
-];
+  allVideos,
+  featuredEdit,
+  moreVideos,
+  type YouTubeVideoItem,
+} from './data/portfolioData';
+import { fetchYouTubeTitle } from './utils/youtubeApi';
 
 export default function App() {
-  const [config, setConfig] = useState<SiteConfig>(() =>
-    loadSavedConfig(DEFAULT_SITE_CONFIG)
-  );
-  const [loaderDone, setLoaderDone] = useState(false);
-  const [activeSection, setActiveSection] = useState('home');
-  const [selectedProject, setSelectedProject] = useState<PortfolioProject | null>(null);
-  const [ownerStudioOpen, setOwnerStudioOpen] = useState(false);
-  const [ownerPreviewMode, setOwnerPreviewMode] = useState(false);
-  const [privacyOpen, setPrivacyOpen] = useState(false);
-  const [isNotFound, setIsNotFound] = useState(false);
+  const [activeVideo, setActiveVideo] = useState<YouTubeVideoItem | null>(null);
+  const [resolvedTitles, setResolvedTitles] = useState<Record<string, string>>(() => {
+    const initial: Record<string, string> = {};
+    allVideos.forEach((v) => {
+      initial[v.youtubeId] = v.title || v.fallbackLabel;
+    });
+    return initial;
+  });
 
-  const handleUpdateConfig = useCallback((next: SiteConfig) => {
-    setConfig(next);
-    saveConfig(next);
-  }, []);
-
-  const handleResetConfig = useCallback(() => {
-    clearSavedConfig();
-    setConfig(DEFAULT_SITE_CONFIG);
-  }, []);
-
+  // Gently keep titles synced with YouTube oEmbed (falls back cleanly to pre-fetched titles)
   useEffect(() => {
-    const checkRoute = () => {
-      const path = window.location.pathname;
-      const hash = window.location.hash.replace(/^#/, '');
-      const invalidPath = path !== '/' && path !== '/index.html' && path !== '';
-      const invalidHash = hash.length > 0 && !KNOWN_SECTIONS.includes(hash);
-      setIsNotFound(invalidPath || invalidHash);
-    };
-    checkRoute();
-    window.addEventListener('hashchange', checkRoute);
-    window.addEventListener('popstate', checkRoute);
-    return () => {
-      window.removeEventListener('hashchange', checkRoute);
-      window.removeEventListener('popstate', checkRoute);
-    };
-  }, []);
-
-  useEffect(() => {
-    if (isNotFound) return;
-    const ids = ['home', 'about', 'services', 'portfolio', 'process', 'contact'];
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible[0]?.target?.id) {
-          setActiveSection(visible[0].target.id);
+    let cancelled = false;
+    allVideos.forEach((video) => {
+      fetchYouTubeTitle(video.youtubeId).then((liveTitle) => {
+        if (!cancelled && liveTitle) {
+          setResolvedTitles((prev) =>
+            prev[video.youtubeId] === liveTitle
+              ? prev
+              : { ...prev, [video.youtubeId]: liveTitle }
+          );
         }
-      },
-      { rootMargin: '-25% 0px -55% 0px', threshold: [0.1, 0.35, 0.6] }
-    );
-
-    ids.forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
+      });
     });
-    return () => observer.disconnect();
-  }, [isNotFound]);
-
-  const handleNavigate = useCallback((sectionId: string) => {
-    setIsNotFound(false);
-    if (window.location.pathname !== '/') {
-      window.history.pushState({}, '', `/#${sectionId}`);
-    } else {
-      window.history.replaceState({}, '', `#${sectionId}`);
-    }
-    const target = document.getElementById(sectionId);
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth' });
-      setActiveSection(sectionId);
-    }
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
-  const handlePlayShowreel = useCallback(() => {
-    setSelectedProject({
-      id: 'saif-showreel',
-      title: `${config.brandName} — Studio Showreel`,
-      category: 'Motion Graphics',
-      duration: '01:12',
-      description:
-        'A curated demonstration showreel combining kinetic typography, velocity montage pacing, commercial product grading, and sound-synced transitions.',
-      tools: ['After Effects', 'Premiere Pro', 'DaVinci Resolve'],
-      thumbnail: config.heroImage,
-      canvasTheme: 'motion-prism',
-      aspect: 'wide',
-      videoUrl: '',
-      isSample: true,
-      year: String(new Date().getFullYear()),
-    });
-  }, [config.brandName, config.heroImage]);
-
-  if (isNotFound) {
-    return (
-      <MotionConfig reducedMotion="user">
-        <NotFoundView
-          onGoHome={() => {
-            window.history.pushState({}, '', '/');
-            setIsNotFound(false);
-            window.scrollTo({ top: 0 });
-          }}
-        />
-      </MotionConfig>
-    );
-  }
+  const featuredTitle =
+    resolvedTitles[featuredEdit.youtubeId] || featuredEdit.title || featuredEdit.fallbackLabel;
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="relative min-h-screen bg-[#FFFFFF] text-[#110E1B]">
-        <div
-          className="pointer-events-none fixed inset-0 z-[90] film-grain-light"
-          aria-hidden="true"
-        />
+      <div className="min-h-screen w-full overflow-x-clip bg-[#0A0A23] text-white">
+        {/* Sticky Navigation Bar */}
+        <Navbar />
 
-        <ScrollProgressRail />
-        <CustomCursor />
+        <main className="w-full">
+          {/* Opening 6-Layer Cinematic Lizard Banner + Pencil-Written PORTFOLIO */}
+          <HeroBanner />
 
-        {!loaderDone && <LoadingSequence onComplete={() => setLoaderDone(true)} />}
+          {/* Visionary Video Editor Introduction & View Projects CTA */}
+          <IntroSection />
 
-        <Navbar
-          config={config}
-          activeSection={activeSection}
-          onNavigate={handleNavigate}
-        />
-
-        <main>
-          <HeroSection
-            config={config}
-            onExploreWork={() => handleNavigate('portfolio')}
-            onPlayShowreel={handlePlayShowreel}
+          {/* VIDEO 01 — Featured Best Edit (muted autoplay on scroll, largest player) */}
+          <FeaturedEditSection
+            video={featuredEdit}
+            title={featuredTitle}
+            forcePause={Boolean(activeVideo)}
           />
-          <SkillsMarquee />
-          <AboutSection
-            config={config}
-            ownerPreviewMode={ownerPreviewMode}
-            onOpenOwnerStudio={() => setOwnerStudioOpen(true)}
+
+          {/* VIDEOS 02–07 — More Of My Work (3×2 desktop grid, exact priority order) */}
+          <VideoGallerySection
+            videos={moreVideos}
+            resolvedTitles={resolvedTitles}
+            onSelectVideo={setActiveVideo}
           />
-          <ServicesSection config={config} />
-          <PortfolioSection
-            config={config}
-            onSelectProject={setSelectedProject}
-            onOpenOwnerStudio={() => setOwnerStudioOpen(true)}
-          />
-          <BeforeAfterSection />
-          <ProcessSection config={config} />
-          <WhyChooseSection config={config} />
-          <TestimonialsSection config={config} />
-          <PricingSection config={config} />
-          <FaqSection config={config} />
-          <ContactSection config={config} />
+
+          {/* Editable Clients Section (auto-hidden while unfilled) */}
+          <ClientsSection />
+
+          {/* About Me Section (experience counter, skill tags, Instagram CTA) */}
+          <AboutMeSection />
+
+          {/* WhatsApp Contact Form & Connect With Me Social Icons */}
+          <ContactSection />
         </main>
 
-        <Footer
-          config={config}
-          onNavigate={handleNavigate}
-          onOpenPrivacy={() => setPrivacyOpen(true)}
-          onOpenOwnerStudio={() => setOwnerStudioOpen(true)}
-        />
+        {/* Copyright Footer */}
+        <Footer />
 
-        <FloatingWhatsApp config={config} />
-
-        <VideoModalPlayer
-          project={selectedProject}
-          config={config}
-          onClose={() => setSelectedProject(null)}
-          onSelectProject={setSelectedProject}
-        />
-
-        <OwnerStudioDrawer
-          open={ownerStudioOpen}
-          config={config}
-          ownerPreviewMode={ownerPreviewMode}
-          onToggleOwnerPreview={setOwnerPreviewMode}
-          onUpdateConfig={handleUpdateConfig}
-          onResetConfig={handleResetConfig}
-          onClose={() => setOwnerStudioOpen(false)}
-        />
-
-        <PrivacyModal
-          open={privacyOpen}
-          config={config}
-          onClose={() => setPrivacyOpen(false)}
+        {/* Embedded YouTube Lightbox Player (loads only on click) */}
+        <VideoLightbox
+          video={activeVideo}
+          playlist={allVideos}
+          resolvedTitles={resolvedTitles}
+          onClose={() => setActiveVideo(null)}
+          onSelectVideo={setActiveVideo}
         />
       </div>
     </MotionConfig>
