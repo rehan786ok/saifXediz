@@ -1,13 +1,15 @@
 @import "tailwindcss";
 
 @theme {
-  --color-obsidian: #050505;
-  --color-studio: #101010;
-  --color-card: #161616;
-  --color-lime: #B6FF00;
-  --color-ink: #FFFFFF;
-  --color-muted: #A1A1AA;
-  --color-hairline: #272727;
+  --color-canvas: #FFFFFF;
+  --color-lavender: #F7F4FF;
+  --color-surface: #FFFFFF;
+  --color-purple: #7C3AED;
+  --color-purple-deep: #5B21B6;
+  --color-purple-soft: #EDE9FE;
+  --color-ink: #110E1B;
+  --color-muted: #524B68;
+  --color-hairline: #E6E0F5;
 
   --font-display: "Syne", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
@@ -15,23 +17,23 @@
 }
 
 :root {
-  color-scheme: dark;
-  background-color: #050505;
-  color: #ffffff;
+  color-scheme: light;
+  background-color: #ffffff;
+  color: #110e1b;
 }
 
 html {
-  background-color: #050505;
+  background-color: #ffffff;
   font-family: var(--font-sans);
   overflow-x: clip;
 }
 
 body {
-  background-color: #050505;
+  background-color: #ffffff;
+  color: #110e1b;
   overflow-x: clip;
 }
 
-/* Custom display font utility */
 .font-display {
   font-family: var(--font-display);
 }
@@ -41,30 +43,80 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-/* Subtle film grain overlay (pointer-events-none, fixed atmospheric texture) */
-.film-grain {
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.045'/%3E%3C/svg%3E");
+/* Soft studio architectural grid on light canvas */
+.studio-grid-light {
+  background-image:
+    linear-gradient(to right, rgba(124, 58, 237, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(124, 58, 237, 0.055) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Subtle organic grain */
+.film-grain-light {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.025'/%3E%3C/svg%3E");
   background-repeat: repeat;
   background-size: 240px 240px;
 }
 
-/* Subtle studio editing grid */
-.studio-grid {
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-  background-size: 64px 64px;
-}
-
-/* Outlined display typography for marquee */
-.text-stroke-white {
+/* Outlined display typography for white/purple marquee */
+.text-stroke-purple {
   color: transparent;
-  -webkit-text-stroke: 1.25px rgba(255, 255, 255, 0.36);
+  -webkit-text-stroke: 1.4px rgba(109, 40, 217, 0.42);
+  transition: color 0.3s ease, -webkit-text-stroke-color 0.3s ease;
 }
 
-.text-stroke-white:hover {
-  color: #ffffff;
-  -webkit-text-stroke: 1.25px #ffffff;
+.text-stroke-purple:hover {
+  color: #6d28d9;
+  -webkit-text-stroke: 1.4px #6d28d9;
+}
+
+/* Soft gallery shadow */
+.shadow-studio {
+  box-shadow: 0 20px 60px -24px rgba(91, 33, 182, 0.16), 0 4px 16px -6px rgba(17, 14, 27, 0.06);
+}
+
+.shadow-studio-hover:hover {
+  box-shadow: 0 28px 70px -24px rgba(124, 58, 237, 0.24), 0 8px 20px -8px rgba(17, 14, 27, 0.08);
+}
+
+/* Ambient smooth motion graphics float */
+@keyframes float-orb-a {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(28px, -22px, 0) scale(1.08);
+  }
+}
+
+@keyframes float-orb-b {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-26px, 24px, 0) scale(1.06);
+  }
+}
+
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-orb-a {
+  animation: float-orb-a 12s ease-in-out infinite;
+}
+
+.animate-orb-b {
+  animation: float-orb-b 15s ease-in-out infinite;
+}
+
+.animate-spin-slow {
+  animation: spin-slow 28s linear infinite;
 }
 
 /* Seamless marquee keyframes */
@@ -80,7 +132,7 @@ body {
 .animate-marquee {
   display: flex;
   width: max-content;
-  animation: marquee-scroll 34s linear infinite;
+  animation: marquee-scroll 30s linear infinite;
 }
 
 .marquee-wrapper:hover .animate-marquee {
@@ -90,7 +142,7 @@ body {
 @keyframes wa-pulse {
   0% {
     transform: scale(1);
-    opacity: 0.55;
+    opacity: 0.45;
   }
   70% {
     transform: scale(1.48);
@@ -106,26 +158,29 @@ body {
   animation: wa-pulse 2.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
 }
 
-/* Refined scrollbar */
+/* Refined light-purple scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #050505;
+  background: #f7f4ff;
 }
 ::-webkit-scrollbar-thumb {
-  background: #272727;
+  background: #c4b5fd;
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #404040;
+  background: #7c3aed;
 }
 
 /* Respect reduced motion globally */
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee,
-  .animate-wa-pulse {
+  .animate-wa-pulse,
+  .animate-orb-a,
+  .animate-orb-b,
+  .animate-spin-slow {
     animation: none !important;
   }
   html {
@@ -133,7 +188,6 @@ body {
   }
 }
 
-/* Custom cursor desktop activation helper */
 @media (pointer: fine) {
   body.custom-cursor-active,
   body.custom-cursor-active a,

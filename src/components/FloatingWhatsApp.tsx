@@ -14,20 +14,18 @@ export function FloatingWhatsApp({ config }: FloatingWhatsAppProps) {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat with Saif on WhatsApp"
-      className="group fixed bottom-5 right-5 z-40 flex items-center sm:bottom-7 sm:right-7 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-full"
+      className="group fixed bottom-5 right-5 z-40 flex items-center sm:bottom-7 sm:right-7 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5B21B6] rounded-full"
     >
-      {/* Hover Tooltip */}
-      <span className="pointer-events-none mr-3 hidden whitespace-nowrap border border-[#272727] bg-[#101010]/95 px-3 py-1.5 font-mono-tech text-xs text-white opacity-0 shadow-lg backdrop-blur-sm transition-all duration-200 group-hover:opacity-100 group-hover:translate-x-0 translate-x-2 sm:inline-block">
+      <span className="pointer-events-none mr-3 hidden whitespace-nowrap rounded-lg border border-[#E6E0F5] bg-white/95 px-3 py-1.5 font-mono-tech text-xs text-[#110E1B] opacity-0 shadow-lg backdrop-blur-sm transition-all duration-200 group-hover:opacity-100 group-hover:translate-x-0 translate-x-2 sm:inline-block">
         Chat with Saif
       </span>
 
-      {/* Pulse Ring & Official WhatsApp Icon */}
       <span className="relative flex h-13 w-13 sm:h-14 sm:w-14 items-center justify-center">
         <span
-          className="animate-wa-pulse absolute inset-0 rounded-full bg-[#B6FF00]"
+          className="animate-wa-pulse absolute inset-0 rounded-full bg-[#7C3AED]"
           aria-hidden="true"
         />
-        <span className="relative flex h-full w-full items-center justify-center rounded-full bg-[#B6FF00] text-[#050505] shadow-xl transition-transform duration-200 group-hover:scale-105">
+        <span className="relative flex h-full w-full items-center justify-center rounded-full bg-[#7C3AED] text-white shadow-[0_12px_28px_-6px_rgba(124,58,237,0.75)] transition-transform duration-200 group-hover:scale-105">
           <svg
             viewBox="0 0 24 24"
             className="h-6 w-6 fill-current"

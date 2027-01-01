@@ -5,11 +5,12 @@ interface CanvasMotionPreviewProps {
   theme: CanvasTheme;
   active?: boolean;
   className?: string;
-  /** Controlled playback progress in seconds (when used inside the fullscreen player). */
   timeSeconds?: number;
   speed?: number;
   label?: string;
   showreelMode?: boolean;
+  /** Light gallery mode blends into white/lavender cards; dark mode suits fullscreen cinema modals. */
+  variant?: 'light' | 'dark';
 }
 
 export function CanvasMotionPreview({
@@ -20,6 +21,7 @@ export function CanvasMotionPreview({
   speed = 1,
   label,
   showreelMode = false,
+  variant = 'light',
 }: CanvasMotionPreviewProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const internalTimeRef = useRef(0);
@@ -51,6 +53,8 @@ export function CanvasMotionPreview({
     const ro = new ResizeObserver(resize);
     ro.observe(canvas);
 
+    const isLight = variant === 'light';
+
     const drawFrame = (t: number) => {
       const w = canvas.width;
       const h = canvas.height;
@@ -58,55 +62,64 @@ export function CanvasMotionPreview({
       const cx = w * 0.5;
       const cy = h * 0.5;
 
-      // Base obsidian surface
-      ctx.fillStyle = '#070708';
+      // Clean white-lavender or deep royal-obsidian backdrop
+      const bg = ctx.createLinearGradient(0, 0, w, h);
+      if (isLight) {
+        bg.addColorStop(0, '#FFFFFF');
+        bg.addColorStop(0.55, '#F5F0FF');
+        bg.addColorStop(1, '#ECE4FF');
+      } else {
+        bg.addColorStop(0, '#110B22');
+        bg.addColorStop(0.6, '#1B1138');
+        bg.addColorStop(1, '#0C0818');
+      }
+      ctx.fillStyle = bg;
       ctx.fillRect(0, 0, w, h);
 
       if (showreelMode) {
-        // Multi-scene ambient showreel sequence (subtle overlay graphics)
+        drawSubtleGrid(ctx, w, h, t, isLight);
         const sceneIdx = Math.floor(t / 4.2) % 3;
-        drawSubtleGrid(ctx, w, h, t, 0.055);
         if (sceneIdx === 0) {
-          drawPrismScene(ctx, w, h, cx, cy, minDim, t, 0.85);
+          drawPrismScene(ctx, w, h, cx, cy, minDim, t, isLight);
         } else if (sceneIdx === 1) {
-          drawWaveformScene(ctx, w, h, cx, cy, t, 0.85);
+          drawWaveformScene(ctx, w, h, cy, t, isLight);
         } else {
-          drawVelocityScene(ctx, w, h, cx, cy, minDim, t, 0.85);
+          drawVelocityScene(ctx, w, h, cx, cy, minDim, t, isLight);
         }
-        drawTimelineTicks(ctx, w, h, t);
+        drawTimelineTicks(ctx, w, h, t, isLight);
         return;
       }
 
       switch (theme) {
         case 'motion-prism':
-          drawSubtleGrid(ctx, w, h, t, 0.06);
-          drawPrismScene(ctx, w, h, cx, cy, minDim, t, 1);
+          drawSubtleGrid(ctx, w, h, t, isLight);
+          drawPrismScene(ctx, w, h, cx, cy, minDim, t, isLight);
           break;
         case 'gaming-pulse':
-          drawVelocityScene(ctx, w, h, cx, cy, minDim, t, 1);
+          drawVelocityScene(ctx, w, h, cx, cy, minDim, t, isLight);
           break;
         case 'business-grid':
-          drawArchitecturalGrid(ctx, w, h, cx, cy, t);
+          drawArchitecturalGrid(ctx, w, h, cx, cy, t, isLight);
           break;
         case 'kinetic-type':
-          drawKineticTypeScene(ctx, w, h, cx, cy, minDim, t, label || 'MOTION');
+          drawKineticTypeScene(ctx, w, h, cx, cy, minDim, t, label || 'MOTION', isLight);
           break;
         case 'reels-vertical':
-          drawReelsVerticalScene(ctx, w, h, cx, cy, minDim, t);
+          drawReelsVerticalScene(ctx, w, h, cx, cy, minDim, t, isLight);
           break;
         case 'infographic-flow':
-          drawInfographicScene(ctx, w, h, cx, cy, minDim, t);
+          drawInfographicScene(ctx, w, h, cy, minDim, t, isLight);
           break;
         case 'youtube-doc':
-          drawDocumentaryScene(ctx, w, h, cx, cy, minDim, t);
+          drawDocumentaryScene(ctx, w, h, cx, cy, minDim, t, isLight);
           break;
         case 'cinematic-bars':
         default:
-          drawWaveformScene(ctx, w, h, cx, cy, t, 1);
+          drawWaveformScene(ctx, w, h, cy, t, isLight);
           break;
       }
 
-      drawTimelineTicks(ctx, w, h, t);
+      drawTimelineTicks(ctx, w, h, t, isLight);
     };
 
     const renderLoop = (ts: number) => {
@@ -137,7 +150,7 @@ export function CanvasMotionPreview({
       if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
       ro.disconnect();
     };
-  }, [theme, active, timeSeconds, speed, label, showreelMode]);
+  }, [theme, active, timeSeconds, speed, label, showreelMode, variant]);
 
   return (
     <canvas
@@ -153,11 +166,11 @@ function drawSubtleGrid(
   w: number,
   h: number,
   t: number,
-  alpha: number
+  isLight: boolean
 ) {
   const step = Math.max(48, Math.round(Math.min(w, h) / 7));
   const offsetX = (t * 14) % step;
-  ctx.strokeStyle = `rgba(255,255,255,${alpha})`;
+  ctx.strokeStyle = isLight ? 'rgba(124,58,237,0.09)' : 'rgba(196,181,253,0.1)';
   ctx.lineWidth = 1;
   ctx.beginPath();
   for (let x = -step + offsetX; x < w + step; x += step) {
@@ -179,39 +192,47 @@ function drawPrismScene(
   cy: number,
   minDim: number,
   t: number,
-  intensity: number
+  isLight: boolean
 ) {
-  // Subtle volumetric radial glow
   const grad = ctx.createRadialGradient(cx, cy, minDim * 0.04, cx, cy, minDim * 0.72);
-  grad.addColorStop(0, `rgba(182,255,0,${0.16 * intensity})`);
-  grad.addColorStop(0.45, `rgba(182,255,0,${0.03 * intensity})`);
-  grad.addColorStop(1, 'rgba(5,5,5,0)');
+  if (isLight) {
+    grad.addColorStop(0, 'rgba(124,58,237,0.22)');
+    grad.addColorStop(0.5, 'rgba(168,85,247,0.08)');
+    grad.addColorStop(1, 'rgba(255,255,255,0)');
+  } else {
+    grad.addColorStop(0, 'rgba(168,85,247,0.34)');
+    grad.addColorStop(0.5, 'rgba(124,58,237,0.12)');
+    grad.addColorStop(1, 'rgba(17,11,34,0)');
+  }
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, w, h);
 
-  // Orbiting geometric prism frames
   ctx.save();
   ctx.translate(cx, cy);
   for (let i = 0; i < 4; i++) {
     ctx.save();
     const angle = t * (0.28 + i * 0.07) + (i * Math.PI) / 4;
     ctx.rotate(angle);
-    const size = minDim * (0.24 + i * 0.09) * (1 + Math.sin(t * 1.4 + i) * 0.035);
+    const size = minDim * (0.22 + i * 0.095) * (1 + Math.sin(t * 1.4 + i) * 0.035);
     ctx.strokeStyle =
       i === 1
-        ? `rgba(182,255,0,${0.85 * intensity})`
-        : `rgba(255,255,255,${(0.24 - i * 0.04) * intensity})`;
-    ctx.lineWidth = i === 1 ? Math.max(1.5, minDim * 0.005) : 1;
+        ? isLight
+          ? 'rgba(109,40,217,0.88)'
+          : 'rgba(196,181,253,0.92)'
+        : isLight
+        ? `rgba(124,58,237,${0.32 - i * 0.05})`
+        : `rgba(168,85,247,${0.4 - i * 0.06})`;
+    ctx.lineWidth = i === 1 ? Math.max(1.8, minDim * 0.006) : 1.1;
     ctx.strokeRect(-size / 2, -size / 2, size, size);
     ctx.restore();
   }
 
-  // Refracting razor beam
-  ctx.rotate(Math.sin(t * 0.5) * 0.16 - 0.18);
+  // Luminous violet refraction beam
+  ctx.rotate(Math.sin(t * 0.5) * 0.16 - 0.16);
   const beamGrad = ctx.createLinearGradient(-w * 0.6, 0, w * 0.6, 0);
-  beamGrad.addColorStop(0, 'rgba(182,255,0,0)');
-  beamGrad.addColorStop(0.5, `rgba(182,255,0,${0.7 * intensity})`);
-  beamGrad.addColorStop(1, 'rgba(255,255,255,0)');
+  beamGrad.addColorStop(0, 'rgba(124,58,237,0)');
+  beamGrad.addColorStop(0.5, isLight ? 'rgba(124,58,237,0.75)' : 'rgba(216,180,254,0.85)');
+  beamGrad.addColorStop(1, 'rgba(168,85,247,0)');
   ctx.strokeStyle = beamGrad;
   ctx.lineWidth = Math.max(2, minDim * 0.006);
   ctx.beginPath();
@@ -229,39 +250,41 @@ function drawVelocityScene(
   cy: number,
   minDim: number,
   t: number,
-  intensity: number
+  isLight: boolean
 ) {
-  // Dramatic diagonal speed lines
-  const count = 18;
+  const count = 16;
   for (let i = 0; i < count; i++) {
-    const progress = ((t * (1.2 + (i % 5) * 0.25) + i * 0.17) % 1);
-    const y = (h / count) * i + Math.sin(t * 2 + i) * 8;
+    const progress = (t * (1.1 + (i % 5) * 0.22) + i * 0.19) % 1;
+    const y = (h / count) * i + Math.sin(t * 2 + i) * 6;
     const xStart = -w * 0.25 + progress * (w * 1.5);
-    const lineLen = w * (0.08 + (i % 3) * 0.08);
+    const lineLen = w * (0.09 + (i % 3) * 0.08);
     ctx.strokeStyle =
-      i % 4 === 0
-        ? `rgba(182,255,0,${0.65 * intensity})`
-        : `rgba(255,255,255,${0.12 * intensity})`;
-    ctx.lineWidth = i % 4 === 0 ? 2 : 1;
+      i % 3 === 0
+        ? isLight
+          ? 'rgba(109,40,217,0.68)'
+          : 'rgba(196,181,253,0.78)'
+        : isLight
+        ? 'rgba(168,85,247,0.18)'
+        : 'rgba(168,85,247,0.25)';
+    ctx.lineWidth = i % 3 === 0 ? 2.2 : 1.1;
     ctx.beginPath();
     ctx.moveTo(xStart, y);
     ctx.lineTo(xStart + lineLen, y);
     ctx.stroke();
   }
 
-  // Impact reticle crosshair
   ctx.save();
   ctx.translate(cx, cy);
-  const pulse = 1 + Math.pow(Math.abs(Math.sin(t * 3.1)), 6) * 0.22;
+  const pulse = 1 + Math.pow(Math.abs(Math.sin(t * 2.8)), 5) * 0.2;
   const r = minDim * 0.21 * pulse;
-  ctx.strokeStyle = `rgba(182,255,0,${0.8 * intensity})`;
-  ctx.lineWidth = Math.max(1.5, minDim * 0.004);
+  ctx.strokeStyle = isLight ? '#7C3AED' : '#C4B5FD';
+  ctx.lineWidth = Math.max(1.8, minDim * 0.005);
   ctx.beginPath();
   ctx.arc(0, 0, r, 0, Math.PI * 2);
   ctx.stroke();
 
-  const innerR = r * 0.58;
-  ctx.strokeStyle = `rgba(255,255,255,${0.28 * intensity})`;
+  const innerR = r * 0.56;
+  ctx.strokeStyle = isLight ? 'rgba(91,33,182,0.32)' : 'rgba(255,255,255,0.35)';
   ctx.beginPath();
   ctx.moveTo(-r * 1.35, 0);
   ctx.lineTo(-innerR, 0);
@@ -281,27 +304,34 @@ function drawArchitecturalGrid(
   h: number,
   cx: number,
   cy: number,
-  t: number
+  t: number,
+  isLight: boolean
 ) {
-  drawSubtleGrid(ctx, w, h, t * 0.5, 0.07);
+  drawSubtleGrid(ctx, w, h, t * 0.45, isLight);
   const minDim = Math.min(w, h);
   const scanX = ((Math.sin(t * 0.7) + 1) * 0.5) * w;
 
-  const grad = ctx.createLinearGradient(scanX - w * 0.12, 0, scanX + w * 0.12, 0);
-  grad.addColorStop(0, 'rgba(182,255,0,0)');
-  grad.addColorStop(0.5, 'rgba(182,255,0,0.09)');
-  grad.addColorStop(1, 'rgba(182,255,0,0)');
+  const grad = ctx.createLinearGradient(scanX - w * 0.14, 0, scanX + w * 0.14, 0);
+  grad.addColorStop(0, 'rgba(124,58,237,0)');
+  grad.addColorStop(0.5, isLight ? 'rgba(124,58,237,0.14)' : 'rgba(196,181,253,0.16)');
+  grad.addColorStop(1, 'rgba(124,58,237,0)');
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, w, h);
 
-  // Elegant golden-ratio bars
   const barCount = 5;
   for (let i = 0; i < barCount; i++) {
     const bw = minDim * (0.28 + i * 0.11);
-    const bh = Math.max(2, minDim * 0.008);
+    const bh = Math.max(3, minDim * 0.01);
     const bx = cx - bw / 2 + Math.sin(t * 0.8 + i * 0.7) * (w * 0.04);
     const by = cy - minDim * 0.22 + i * (minDim * 0.11);
-    ctx.fillStyle = i === 2 ? '#B6FF00' : 'rgba(255,255,255,0.22)';
+    ctx.fillStyle =
+      i === 2
+        ? isLight
+          ? '#7C3AED'
+          : '#C4B5FD'
+        : isLight
+        ? 'rgba(109,40,217,0.22)'
+        : 'rgba(255,255,255,0.25)';
     ctx.fillRect(bx, by, bw * (0.45 + 0.55 * Math.abs(Math.sin(t * 0.9 + i))), bh);
   }
 }
@@ -314,15 +344,15 @@ function drawKineticTypeScene(
   cy: number,
   minDim: number,
   t: number,
-  label: string
+  label: string,
+  isLight: boolean
 ) {
   const words = ['FRAME', 'RHYTHM', 'MOTION', 'IMPACT'];
   const activeWord = words[Math.floor(t / 1.4) % words.length] || label.toUpperCase();
   const phase = (t % 1.4) / 1.4;
   const slide = Math.sin(phase * Math.PI);
 
-  // Subtle architectural grid lines
-  ctx.strokeStyle = 'rgba(255,255,255,0.06)';
+  ctx.strokeStyle = isLight ? 'rgba(124,58,237,0.12)' : 'rgba(196,181,253,0.12)';
   ctx.lineWidth = 1;
   ctx.beginPath();
   ctx.moveTo(w * 0.1, cy);
@@ -331,21 +361,25 @@ function drawKineticTypeScene(
   ctx.lineTo(cx, h * 0.86);
   ctx.stroke();
 
-  // Horizontal kinetic mask bars
-  const fontSize = Math.round(minDim * 0.22);
+  const fontSize = Math.round(minDim * 0.21);
   ctx.font = `800 ${fontSize}px Syne, sans-serif`;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
 
-  // Outlined echo above & below
-  ctx.strokeStyle = 'rgba(255,255,255,0.16)';
-  ctx.lineWidth = 1.25;
-  ctx.strokeText(activeWord, cx + Math.cos(t * 2) * 18, cy - fontSize * 0.95);
-  ctx.strokeText(activeWord, cx - Math.cos(t * 2) * 18, cy + fontSize * 0.95);
+  ctx.strokeStyle = isLight ? 'rgba(109,40,217,0.24)' : 'rgba(216,180,254,0.25)';
+  ctx.lineWidth = 1.4;
+  ctx.strokeText(activeWord, cx + Math.cos(t * 2) * 16, cy - fontSize * 0.95);
+  ctx.strokeText(activeWord, cx - Math.cos(t * 2) * 16, cy + fontSize * 0.95);
 
-  // Main sharp lime-highlighted word
-  ctx.fillStyle = phase > 0.72 ? '#B6FF00' : '#FFFFFF';
-  ctx.fillText(activeWord, cx + (1 - slide) * 12, cy);
+  ctx.fillStyle =
+    phase > 0.68
+      ? isLight
+        ? '#7C3AED'
+        : '#C4B5FD'
+      : isLight
+      ? '#110E1B'
+      : '#FFFFFF';
+  ctx.fillText(activeWord, cx + (1 - slide) * 10, cy);
 }
 
 function drawReelsVerticalScene(
@@ -355,41 +389,39 @@ function drawReelsVerticalScene(
   cx: number,
   cy: number,
   minDim: number,
-  t: number
+  t: number,
+  isLight: boolean
 ) {
-  // Dramatic vertical gradient backdrop
-  const bgGrad = ctx.createLinearGradient(0, 0, w, h);
-  bgGrad.addColorStop(0, '#0B0E05');
-  bgGrad.addColorStop(0.55, '#070708');
-  bgGrad.addColorStop(1, '#121214');
-  ctx.fillStyle = bgGrad;
-  ctx.fillRect(0, 0, w, h);
-
-  // Layered vertical reel slices sliding smoothly
   const sliceCount = 6;
   const sliceW = w / sliceCount;
   for (let i = 0; i < sliceCount; i++) {
-    const wave = Math.sin(t * 1.9 + i * 0.9) * (h * 0.16);
-    const barH = h * (0.28 + Math.abs(Math.sin(t * 1.3 + i)) * 0.34);
-    ctx.fillStyle = i % 2 === 0 ? 'rgba(182,255,0,0.08)' : 'rgba(255,255,255,0.05)';
+    const wave = Math.sin(t * 1.9 + i * 0.9) * (h * 0.12);
+    const barH = h * (0.28 + Math.abs(Math.sin(t * 1.3 + i)) * 0.32);
+    ctx.fillStyle =
+      i % 2 === 0
+        ? isLight
+          ? 'rgba(124,58,237,0.14)'
+          : 'rgba(168,85,247,0.16)'
+        : isLight
+        ? 'rgba(168,85,247,0.06)'
+        : 'rgba(255,255,255,0.06)';
     ctx.fillRect(i * sliceW + 4, cy - barH / 2 + wave * 0.35, sliceW - 8, barH);
   }
 
-  // Crisp center typography frame
   const fw = w * 0.68;
-  const fh = h * 0.56;
-  ctx.strokeStyle = 'rgba(182,255,0,0.75)';
-  ctx.lineWidth = Math.max(1.5, minDim * 0.004);
+  const fh = h * 0.54;
+  ctx.strokeStyle = isLight ? '#7C3AED' : '#C4B5FD';
+  ctx.lineWidth = Math.max(1.8, minDim * 0.005);
   ctx.strokeRect(cx - fw / 2, cy - fh / 2, fw, fh);
 
   const fontSize = Math.round(minDim * 0.14);
   ctx.font = `700 ${fontSize}px Syne, sans-serif`;
-  ctx.fillStyle = '#FFFFFF';
+  ctx.fillStyle = isLight ? '#110E1B' : '#FFFFFF';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  ctx.fillText('9:16', cx, cy - fontSize * 0.48);
-  ctx.fillStyle = '#B6FF00';
-  ctx.font = `600 ${Math.round(fontSize * 0.46)}px "IBM Plex Mono", monospace`;
+  ctx.fillText('9:16', cx, cy - fontSize * 0.45);
+  ctx.fillStyle = isLight ? '#7C3AED' : '#C4B5FD';
+  ctx.font = `600 ${Math.round(fontSize * 0.42)}px "IBM Plex Mono", monospace`;
   ctx.fillText('CUT · SYNC · HOOK', cx, cy + fontSize * 0.42);
 }
 
@@ -397,14 +429,13 @@ function drawInfographicScene(
   ctx: CanvasRenderingContext2D,
   w: number,
   h: number,
-  _cx: number,
   cy: number,
   minDim: number,
-  t: number
+  t: number,
+  isLight: boolean
 ) {
-  drawSubtleGrid(ctx, w, h, t * 0.3, 0.05);
+  drawSubtleGrid(ctx, w, h, t * 0.3, isLight);
 
-  // Smooth animated spline curves
   for (let layer = 0; layer < 2; layer++) {
     ctx.beginPath();
     const pts = 36;
@@ -417,20 +448,33 @@ function drawInfographicScene(
       if (i === 0) ctx.moveTo(px, py);
       else ctx.lineTo(px, py);
     }
-    ctx.strokeStyle = layer === 0 ? '#B6FF00' : 'rgba(255,255,255,0.3)';
-    ctx.lineWidth = layer === 0 ? Math.max(2, minDim * 0.006) : 1.25;
+    ctx.strokeStyle =
+      layer === 0
+        ? isLight
+          ? '#7C3AED'
+          : '#C4B5FD'
+        : isLight
+        ? 'rgba(17,14,27,0.2)'
+        : 'rgba(255,255,255,0.28)';
+    ctx.lineWidth = layer === 0 ? Math.max(2.2, minDim * 0.007) : 1.3;
     ctx.stroke();
 
-    // Keyframe node dots along curve
     for (let n = 6; n < pts; n += 9) {
       const px = (n / pts) * w;
       const py =
         cy +
         Math.sin(n * 0.28 + t * (1.2 + layer * 0.4) + layer * 1.4) * (h * 0.16) +
         Math.cos(n * 0.12 - t * 0.8) * (h * 0.06);
-      ctx.fillStyle = layer === 0 ? '#B6FF00' : '#FFFFFF';
+      ctx.fillStyle =
+        layer === 0
+          ? isLight
+            ? '#7C3AED'
+            : '#C4B5FD'
+          : isLight
+          ? '#110E1B'
+          : '#FFFFFF';
       ctx.beginPath();
-      ctx.arc(px, py, Math.max(3, minDim * 0.012), 0, Math.PI * 2);
+      ctx.arc(px, py, Math.max(3.5, minDim * 0.013), 0, Math.PI * 2);
       ctx.fill();
     }
   }
@@ -443,43 +487,49 @@ function drawDocumentaryScene(
   cx: number,
   cy: number,
   minDim: number,
-  t: number
+  t: number,
+  isLight: boolean
 ) {
-  // Warm subtle cinema gradient
   const grad = ctx.createRadialGradient(cx, cy, minDim * 0.08, cx, cy, w * 0.65);
-  grad.addColorStop(0, 'rgba(255,255,255,0.08)');
-  grad.addColorStop(1, 'rgba(5,5,5,0)');
+  grad.addColorStop(0, isLight ? 'rgba(124,58,237,0.12)' : 'rgba(168,85,247,0.18)');
+  grad.addColorStop(1, 'rgba(255,255,255,0)');
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, w, h);
 
-  // Anamorphic letterbox bars
-  const barH = h * 0.12;
-  ctx.fillStyle = '#030303';
-  ctx.fillRect(0, 0, w, barH);
-  ctx.fillRect(0, h - barH, w, barH);
-
-  // Multi-track timeline graphic in center
   const trackCount = 5;
-  const trackH = minDim * 0.04;
-  const startY = cy - ((trackCount * trackH * 1.8) / 2);
+  const trackH = minDim * 0.044;
+  const startY = cy - (trackCount * trackH * 1.8) / 2;
   for (let r = 0; r < trackCount; r++) {
     const y = startY + r * trackH * 1.8;
-    const clipStart = w * (0.1 + ((r * 0.13 + t * 0.04) % 0.25));
-    const clipW = w * (0.28 + ((r * 0.09) % 0.35));
-    ctx.fillStyle = r === 1 ? 'rgba(182,255,0,0.42)' : 'rgba(255,255,255,0.14)';
+    const clipStart = w * (0.08 + ((r * 0.13 + t * 0.04) % 0.24));
+    const clipW = w * (0.3 + ((r * 0.09) % 0.34));
+    ctx.fillStyle =
+      r === 1
+        ? isLight
+          ? 'rgba(124,58,237,0.34)'
+          : 'rgba(168,85,247,0.45)'
+        : isLight
+        ? 'rgba(109,40,217,0.1)'
+        : 'rgba(255,255,255,0.14)';
     ctx.fillRect(clipStart, y, clipW, trackH);
-    ctx.strokeStyle = r === 1 ? '#B6FF00' : 'rgba(255,255,255,0.22)';
+    ctx.strokeStyle =
+      r === 1
+        ? isLight
+          ? '#7C3AED'
+          : '#C4B5FD'
+        : isLight
+        ? 'rgba(124,58,237,0.22)'
+        : 'rgba(255,255,255,0.24)';
     ctx.lineWidth = 1;
     ctx.strokeRect(clipStart, y, clipW, trackH);
   }
 
-  // Playhead line
   const phX = w * (0.15 + ((t * 0.12) % 0.7));
-  ctx.strokeStyle = '#B6FF00';
-  ctx.lineWidth = 2;
+  ctx.strokeStyle = isLight ? '#5B21B6' : '#C4B5FD';
+  ctx.lineWidth = 2.2;
   ctx.beginPath();
-  ctx.moveTo(phX, barH + 8);
-  ctx.lineTo(phX, h - barH - 8);
+  ctx.moveTo(phX, h * 0.14);
+  ctx.lineTo(phX, h * 0.86);
   ctx.stroke();
 }
 
@@ -487,12 +537,11 @@ function drawWaveformScene(
   ctx: CanvasRenderingContext2D,
   w: number,
   h: number,
-  _cx: number,
   cy: number,
   t: number,
-  intensity: number
+  isLight: boolean
 ) {
-  const barCount = 46;
+  const barCount = 44;
   const gap = w / (barCount + 6);
   const startX = gap * 3;
   for (let i = 0; i < barCount; i++) {
@@ -502,13 +551,17 @@ function drawWaveformScene(
       (Math.sin(t * 2.8 + i * 0.42) * 0.5 + 0.5) *
       (Math.cos(t * 1.6 - i * 0.18) * 0.35 + 0.65) *
       envelope;
-    const barH = Math.max(4, amp * h * 0.46);
+    const barH = Math.max(5, amp * h * 0.46);
     const x = startX + i * gap;
     ctx.fillStyle =
-      i % 5 === 0
-        ? `rgba(182,255,0,${0.85 * intensity})`
-        : `rgba(255,255,255,${0.26 * intensity})`;
-    ctx.fillRect(x, cy - barH / 2, Math.max(2, gap * 0.44), barH);
+      i % 4 === 0
+        ? isLight
+          ? '#7C3AED'
+          : '#C4B5FD'
+        : isLight
+        ? 'rgba(124,58,237,0.24)'
+        : 'rgba(168,85,247,0.34)';
+    ctx.fillRect(x, cy - barH / 2, Math.max(2.5, gap * 0.46), barH);
   }
 }
 
@@ -516,12 +569,13 @@ function drawTimelineTicks(
   ctx: CanvasRenderingContext2D,
   w: number,
   h: number,
-  t: number
+  t: number,
+  isLight: boolean
 ) {
   const tickY = h - 14;
   const spacing = 22;
-  const shift = (t * 28) % spacing;
-  ctx.strokeStyle = 'rgba(255,255,255,0.16)';
+  const shift = (t * 26) % spacing;
+  ctx.strokeStyle = isLight ? 'rgba(109,40,217,0.18)' : 'rgba(196,181,253,0.18)';
   ctx.lineWidth = 1;
   ctx.beginPath();
   for (let x = -shift; x < w; x += spacing) {

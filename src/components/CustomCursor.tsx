@@ -52,12 +52,12 @@ export function CustomCursor() {
 
   if (!enabled) return null;
 
-  const size = label ? 78 : hoveringAction ? 36 : 12;
+  const size = label ? 80 : hoveringAction ? 36 : 12;
 
   return (
     <motion.div
       aria-hidden="true"
-      className="pointer-events-none fixed top-0 left-0 z-[120] hidden md:flex items-center justify-center rounded-full mix-blend-normal"
+      className="pointer-events-none fixed top-0 left-0 z-[120] hidden md:flex items-center justify-center rounded-full shadow-md"
       style={{
         x: springX,
         y: springY,
@@ -69,17 +69,17 @@ export function CustomCursor() {
         height: size,
         opacity: visible ? 1 : 0,
         backgroundColor: label
-          ? '#B6FF00'
+          ? '#7C3AED'
           : hoveringAction
-          ? 'rgba(182, 255, 0, 0.16)'
-          : '#B6FF00',
+          ? 'rgba(124, 58, 237, 0.14)'
+          : '#7C3AED',
         borderWidth: hoveringAction && !label ? 1.5 : 0,
-        borderColor: '#B6FF00',
+        borderColor: '#7C3AED',
       }}
       transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
     >
       {label ? (
-        <span className="font-mono-tech text-[11px] font-semibold tracking-[0.14em] text-[#050505] whitespace-nowrap">
+        <span className="font-mono-tech text-[11px] font-semibold tracking-[0.14em] text-white whitespace-nowrap">
           {label}
         </span>
       ) : null}

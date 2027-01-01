@@ -58,7 +58,6 @@ export function VideoModalPlayer({
     [project?.videoUrl]
   );
 
-  // Reset playback state on project change
   useEffect(() => {
     if (!project) return;
     setCurrentTime(0);
@@ -67,7 +66,6 @@ export function VideoModalPlayer({
     setDuration(parseDurationToSeconds(project.duration));
   }, [project]);
 
-  // Body scroll lock
   useEffect(() => {
     if (!project) return;
     const prev = document.body.style.overflow;
@@ -77,7 +75,6 @@ export function VideoModalPlayer({
     };
   }, [project]);
 
-  // Simulated timeline playback for interactive demo reel mode
   useEffect(() => {
     if (!project || source.type !== 'demo' || !playing) return;
     const interval = window.setInterval(() => {
@@ -89,22 +86,18 @@ export function VideoModalPlayer({
     return () => window.clearInterval(interval);
   }, [project, source.type, playing, speed, duration]);
 
-  // Sync MP4 element state
   useEffect(() => {
     const v = videoRef.current;
     if (!v || source.type !== 'mp4') return;
     v.muted = muted;
     v.playbackRate = speed;
     if (playing) {
-      v.play().catch(() => {
-        // Autoplay restriction handled gracefully
-      });
+      v.play().catch(() => {});
     } else {
       v.pause();
     }
   }, [playing, muted, speed, source.type]);
 
-  // Fullscreen state listener
   useEffect(() => {
     const onFs = () => setIsFullscreen(Boolean(document.fullscreenElement));
     document.addEventListener('fullscreenchange', onFs);
@@ -133,7 +126,6 @@ export function VideoModalPlayer({
     [currentIdx, config.projects, onSelectProject]
   );
 
-  // Keyboard shortcuts
   useEffect(() => {
     if (!project) return;
     const handleKey = (e: KeyboardEvent) => {
@@ -147,10 +139,7 @@ export function VideoModalPlayer({
         toggleFullscreen();
       } else if (e.key === 'ArrowRight') {
         if (source.type === 'mp4' && videoRef.current) {
-          videoRef.current.currentTime = Math.min(
-            duration,
-            videoRef.current.currentTime + 5
-          );
+          videoRef.current.currentTime = Math.min(duration, videoRef.current.currentTime + 5);
         } else if (source.type === 'demo') {
           setCurrentTime((t) => Math.min(duration, t + 5));
         }
@@ -187,23 +176,23 @@ export function VideoModalPlayer({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.22 }}
-          className="fixed inset-0 z-[150] flex items-center justify-center bg-[#050505]/95 p-3 sm:p-6 backdrop-blur-xl"
+          className="fixed inset-0 z-[150] flex items-center justify-center bg-[#140B29]/80 p-3 sm:p-6 backdrop-blur-xl"
           onClick={onClose}
         >
           <motion.div
             ref={containerRef}
-            initial={{ opacity: 0, scale: 0.96, y: 12 }}
+            initial={{ opacity: 0, scale: 0.96, y: 14 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.96, y: 12 }}
+            exit={{ opacity: 0, scale: 0.96, y: 14 }}
             transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="flex max-h-[94vh] w-full max-w-6xl flex-col overflow-hidden border border-[#272727] bg-[#0a0a0a]"
+            className="flex max-h-[94vh] w-full max-w-6xl flex-col overflow-hidden rounded-2xl border border-[#E6E0F5] bg-white shadow-2xl"
           >
-            {/* Player Top Bar */}
-            <div className="flex items-center justify-between border-b border-[#272727] px-4 py-3 sm:px-6">
+            {/* Header */}
+            <div className="flex items-center justify-between border-b border-[#E6E0F5] px-4 py-3.5 sm:px-6">
               <div className="min-w-0 pr-4">
-                <div className="flex items-center gap-2 text-[11px] font-mono-tech text-[#A1A1AA]">
-                  <span className="text-[#B6FF00]">
+                <div className="flex items-center gap-2 text-[11px] font-mono-tech text-[#524B68]">
+                  <span className="font-semibold text-[#7C3AED]">
                     {project.isSample ? 'Sample Demo' : 'Client Project'}
                   </span>
                   <span aria-hidden="true">·</span>
@@ -211,7 +200,7 @@ export function VideoModalPlayer({
                   <span aria-hidden="true">·</span>
                   <span>{project.year}</span>
                 </div>
-                <h2 className="truncate font-display text-lg sm:text-xl font-bold text-white">
+                <h2 className="truncate font-display text-lg sm:text-xl font-bold text-[#110E1B]">
                   {project.title}
                 </h2>
               </div>
@@ -223,7 +212,7 @@ export function VideoModalPlayer({
                       type="button"
                       onClick={() => navigateProject(-1)}
                       aria-label="Previous project"
-                      className="inline-flex h-9 w-9 items-center justify-center border border-[#272727] text-[#A1A1AA] transition-colors hover:border-[#B6FF00] hover:text-[#B6FF00]"
+                      className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#E6E0F5] text-[#524B68] transition-colors hover:border-[#7C3AED] hover:text-[#7C3AED]"
                     >
                       <ChevronLeft className="h-4 w-4" />
                     </button>
@@ -231,7 +220,7 @@ export function VideoModalPlayer({
                       type="button"
                       onClick={() => navigateProject(1)}
                       aria-label="Next project"
-                      className="inline-flex h-9 w-9 items-center justify-center border border-[#272727] text-[#A1A1AA] transition-colors hover:border-[#B6FF00] hover:text-[#B6FF00]"
+                      className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#E6E0F5] text-[#524B68] transition-colors hover:border-[#7C3AED] hover:text-[#7C3AED]"
                     >
                       <ChevronRight className="h-4 w-4" />
                     </button>
@@ -241,7 +230,7 @@ export function VideoModalPlayer({
                   type="button"
                   onClick={onClose}
                   aria-label="Close video player"
-                  className="inline-flex h-9 w-9 items-center justify-center border border-[#272727] bg-[#161616] text-white transition-colors hover:border-[#B6FF00] hover:text-[#B6FF00]"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#E6E0F5] bg-[#FAF8FF] text-[#110E1B] transition-colors hover:border-[#7C3AED] hover:text-[#7C3AED]"
                 >
                   <X className="h-4 w-4" />
                 </button>
@@ -249,7 +238,7 @@ export function VideoModalPlayer({
             </div>
 
             {/* Viewport */}
-            <div className="relative aspect-video w-full bg-[#050505] overflow-hidden">
+            <div className="relative aspect-video w-full bg-[#110B22] overflow-hidden">
               {source.type === 'youtube' || source.type === 'vimeo' ? (
                 <iframe
                   src={source.embedUrl}
@@ -285,12 +274,12 @@ export function VideoModalPlayer({
                       src={project.thumbnail}
                       alt={project.title}
                       referrerPolicy="no-referrer"
-                      className={`h-full w-full object-cover opacity-50 transition-transform duration-700 ${
+                      className={`h-full w-full object-cover opacity-55 transition-transform duration-700 ${
                         playing ? 'scale-[1.04]' : 'scale-100'
                       }`}
                     />
                   )}
-                  <div className="absolute inset-0 mix-blend-screen opacity-80">
+                  <div className="absolute inset-0 mix-blend-screen opacity-85">
                     <CanvasMotionPreview
                       theme={project.canvasTheme}
                       active={playing}
@@ -298,11 +287,12 @@ export function VideoModalPlayer({
                       speed={speed}
                       label={project.title}
                       showreelMode={project.id === 'saif-showreel'}
+                      variant="dark"
                     />
                   </div>
                   {!playing && (
-                    <div className="absolute inset-0 flex items-center justify-center bg-black/35">
-                      <span className="flex h-16 w-16 items-center justify-center rounded-full bg-[#B6FF00] text-[#050505]">
+                    <div className="absolute inset-0 flex items-center justify-center bg-[#110B22]/40">
+                      <span className="flex h-16 w-16 items-center justify-center rounded-full bg-[#7C3AED] text-white shadow-xl">
                         <Play className="h-7 w-7 fill-current translate-x-0.5" />
                       </span>
                     </div>
@@ -311,15 +301,15 @@ export function VideoModalPlayer({
               )}
             </div>
 
-            {/* Playback Controls (for MP4 and Demo Canvas playback) */}
+            {/* Playback Controls */}
             {(source.type === 'mp4' || source.type === 'demo') && (
-              <div className="border-t border-[#272727] bg-[#101010] px-4 py-3 sm:px-6">
+              <div className="border-t border-[#E6E0F5] bg-[#FAF8FF] px-4 py-3 sm:px-6">
                 <div className="flex items-center gap-3">
                   <button
                     type="button"
                     onClick={() => setPlaying((p) => !p)}
                     aria-label={playing ? 'Pause' : 'Play'}
-                    className="inline-flex h-9 w-9 shrink-0 items-center justify-center bg-[#B6FF00] text-[#050505] hover:bg-[#c8ff3d]"
+                    className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#7C3AED] text-white hover:bg-[#6D28D9]"
                   >
                     {playing ? (
                       <Pause className="h-4 w-4 fill-current" />
@@ -328,7 +318,7 @@ export function VideoModalPlayer({
                     )}
                   </button>
 
-                  <span className="font-mono-tech text-[11px] text-[#A1A1AA] w-11 shrink-0">
+                  <span className="font-mono-tech text-[11px] text-[#524B68] w-11 shrink-0">
                     {formatShortDuration(currentTime)}
                   </span>
 
@@ -341,14 +331,14 @@ export function VideoModalPlayer({
                       value={currentTime}
                       onChange={handleSeek}
                       aria-label="Seek video timeline"
-                      className="h-1.5 w-full cursor-pointer appearance-none bg-[#272727] accent-[#B6FF00]"
+                      className="h-1.5 w-full cursor-pointer appearance-none rounded-full accent-[#7C3AED]"
                       style={{
-                        background: `linear-gradient(to right, #B6FF00 ${progressPct}%, #272727 ${progressPct}%)`,
+                        background: `linear-gradient(to right, #7C3AED ${progressPct}%, #E6E0F5 ${progressPct}%)`,
                       }}
                     />
                   </div>
 
-                  <span className="font-mono-tech text-[11px] text-[#A1A1AA] w-11 shrink-0 text-right">
+                  <span className="font-mono-tech text-[11px] text-[#524B68] w-11 shrink-0 text-right">
                     {formatShortDuration(duration)}
                   </span>
 
@@ -356,7 +346,7 @@ export function VideoModalPlayer({
                     type="button"
                     onClick={() => setMuted((m) => !m)}
                     aria-label={muted ? 'Unmute audio' : 'Mute audio'}
-                    className="inline-flex h-9 w-9 shrink-0 items-center justify-center border border-[#272727] text-white hover:border-[#B6FF00] hover:text-[#B6FF00]"
+                    className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#E6E0F5] bg-white text-[#110E1B] hover:border-[#7C3AED] hover:text-[#7C3AED]"
                   >
                     {muted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
                   </button>
@@ -368,7 +358,7 @@ export function VideoModalPlayer({
                       setSpeed(SPEEDS[nextIdx]);
                     }}
                     aria-label="Change playback speed"
-                    className="hidden sm:inline-flex h-9 items-center justify-center border border-[#272727] px-2.5 font-mono-tech text-[11px] text-white hover:border-[#B6FF00] hover:text-[#B6FF00]"
+                    className="hidden sm:inline-flex h-9 items-center justify-center rounded-lg border border-[#E6E0F5] bg-white px-2.5 font-mono-tech text-[11px] text-[#110E1B] hover:border-[#7C3AED] hover:text-[#7C3AED]"
                   >
                     {speed}×
                   </button>
@@ -377,7 +367,7 @@ export function VideoModalPlayer({
                     type="button"
                     onClick={toggleFullscreen}
                     aria-label={isFullscreen ? 'Exit fullscreen' : 'Enter fullscreen'}
-                    className="inline-flex h-9 w-9 shrink-0 items-center justify-center border border-[#272727] text-white hover:border-[#B6FF00] hover:text-[#B6FF00]"
+                    className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#E6E0F5] bg-white text-[#110E1B] hover:border-[#7C3AED] hover:text-[#7C3AED]"
                   >
                     {isFullscreen ? (
                       <Minimize2 className="h-4 w-4" />
@@ -389,11 +379,11 @@ export function VideoModalPlayer({
               </div>
             )}
 
-            {/* Project Details Footer */}
-            <div className="flex flex-col gap-4 border-t border-[#272727] bg-[#0a0a0a] px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6 overflow-y-auto">
+            {/* Footer */}
+            <div className="flex flex-col gap-4 border-t border-[#E6E0F5] bg-white px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6 overflow-y-auto">
               <div className="max-w-2xl">
-                <p className="text-sm text-[#A1A1AA] leading-relaxed">{project.description}</p>
-                <p className="mt-1.5 font-mono-tech text-[11px] text-[#A1A1AA]/80">
+                <p className="text-sm text-[#524B68] leading-relaxed">{project.description}</p>
+                <p className="mt-1.5 font-mono-tech text-[11px] text-[#524B68]/80">
                   Tools: {project.tools.join(' · ')}
                   {source.type === 'demo' && ' · Interactive Demo Sequence (Replace with YouTube/Vimeo/MP4 in Manage Portfolio)'}
                 </p>
@@ -405,7 +395,7 @@ export function VideoModalPlayer({
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-1.5 bg-[#B6FF00] px-5 py-3 text-xs font-semibold tracking-wider text-[#050505] hover:bg-[#c8ff3d] whitespace-nowrap shrink-0"
+                className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#7C3AED] px-5 py-3 text-xs font-semibold tracking-wider text-white hover:bg-[#6D28D9] whitespace-nowrap shrink-0"
               >
                 <span>REQUEST SIMILAR EDIT</span>
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />

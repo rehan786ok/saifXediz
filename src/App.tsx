@@ -8,6 +8,7 @@ import {
 import { clearSavedConfig, loadSavedConfig, saveConfig } from './utils/media';
 import { LoadingSequence } from './components/LoadingSequence';
 import { CustomCursor } from './components/CustomCursor';
+import { ScrollProgressRail } from './components/MotionEffects';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { SkillsMarquee } from './components/SkillsMarquee';
@@ -53,7 +54,6 @@ export default function App() {
   const [privacyOpen, setPrivacyOpen] = useState(false);
   const [isNotFound, setIsNotFound] = useState(false);
 
-  // Persist owner edits locally
   const handleUpdateConfig = useCallback((next: SiteConfig) => {
     setConfig(next);
     saveConfig(next);
@@ -64,7 +64,6 @@ export default function App() {
     setConfig(DEFAULT_SITE_CONFIG);
   }, []);
 
-  // Detect unmatched paths / hashes for custom 404 experience
   useEffect(() => {
     const checkRoute = () => {
       const path = window.location.pathname;
@@ -82,7 +81,6 @@ export default function App() {
     };
   }, []);
 
-  // Track active navigation section on scroll
   useEffect(() => {
     if (isNotFound) return;
     const ids = ['home', 'about', 'services', 'portfolio', 'process', 'contact'];
@@ -153,27 +151,23 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="relative min-h-screen bg-[#050505] text-white">
-        {/* Global subtle film grain texture */}
+      <div className="relative min-h-screen bg-[#FFFFFF] text-[#110E1B]">
         <div
-          className="pointer-events-none fixed inset-0 z-[90] film-grain opacity-40"
+          className="pointer-events-none fixed inset-0 z-[90] film-grain-light"
           aria-hidden="true"
         />
 
-        {/* Desktop-only custom cursor */}
+        <ScrollProgressRail />
         <CustomCursor />
 
-        {/* Short cinematic preloader (<1.6s) */}
         {!loaderDone && <LoadingSequence onComplete={() => setLoaderDone(true)} />}
 
-        {/* Sticky Navigation */}
         <Navbar
           config={config}
           activeSection={activeSection}
           onNavigate={handleNavigate}
         />
 
-        {/* Main Content */}
         <main>
           <HeroSection
             config={config}
@@ -201,7 +195,6 @@ export default function App() {
           <ContactSection config={config} />
         </main>
 
-        {/* Oversized Typography Footer */}
         <Footer
           config={config}
           onNavigate={handleNavigate}
@@ -209,10 +202,8 @@ export default function App() {
           onOpenOwnerStudio={() => setOwnerStudioOpen(true)}
         />
 
-        {/* Fixed Floating WhatsApp Action */}
         <FloatingWhatsApp config={config} />
 
-        {/* Fullscreen Showreel & Project Video Player */}
         <VideoModalPlayer
           project={selectedProject}
           config={config}
@@ -220,7 +211,6 @@ export default function App() {
           onSelectProject={setSelectedProject}
         />
 
-        {/* Owner Studio Content Manager Drawer */}
         <OwnerStudioDrawer
           open={ownerStudioOpen}
           config={config}
@@ -231,7 +221,6 @@ export default function App() {
           onClose={() => setOwnerStudioOpen(false)}
         />
 
-        {/* Privacy Policy Modal */}
         <PrivacyModal
           open={privacyOpen}
           config={config}
